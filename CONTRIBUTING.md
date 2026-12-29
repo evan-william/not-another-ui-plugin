@@ -7,5 +7,3 @@ For a new skill or a rewrite, include when to use it, which decisions it helps m
 For reference entries, start with an official page. Record what you saw and which design question it answers. Keep screenshots and video in the local cache.
 
 Run `python tools/check-pack.py` before you submit. In the PR, state what changed and which examples or checks you ran.
-
-To update the banner, edit `tools/banner.mjs` and run it with Node and Playwright from the repo root. Then run `python tools/encode-banner.py` with Pillow installed. Commit the PNG and GIF from `assets/`.

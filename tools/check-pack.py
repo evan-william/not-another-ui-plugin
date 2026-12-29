@@ -26,6 +26,7 @@ for row in rows:
     assert urlsplit(row["url"]).scheme == "https", row["id"]
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["observedAt"]), row["id"]
     assert set(row["metrics"]) == {"desktop", "mobile"}, row["id"]
-for asset in ("banner.png", "banner.gif"):
-    assert (ROOT / "assets" / asset).stat().st_size > 1024, asset
-print(f"Checked {len(skills)} skills, local Markdown links, banner assets, and {len(rows)} catalog entries.")
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+for asset in re.findall(r'\b(?:src|srcset)="(assets/icons/[^"]+)"', readme):
+    assert (ROOT / asset).is_file(), asset
+print(f"Checked {len(skills)} skills, local Markdown links, README icons, and {len(rows)} catalog entries.")

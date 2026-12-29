@@ -1,7 +1,37 @@
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner.png">
-  <img alt="Not Another UI Skill. Design references and engineering playbooks for Claude, Codex, Gemini, Cursor, Grok and Windsurf." src="assets/banner.gif" width="980">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/icons/claude.svg">
+    <img src="assets/icons/claude-pulse.svg" width="30" height="30" alt="Claude">
+  </picture>&nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/icons/openai-dark.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/icons/openai-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/icons/openai-dark-pulse.svg">
+    <img src="assets/icons/openai-light-pulse.svg" width="30" height="30" alt="Codex">
+  </picture>&nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/icons/gemini.svg">
+    <img src="assets/icons/gemini-pulse.svg" width="30" height="30" alt="Gemini">
+  </picture>&nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/icons/cursor-dark.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/icons/cursor-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/icons/cursor-dark-pulse.svg">
+    <img src="assets/icons/cursor-light-pulse.svg" width="30" height="30" alt="Cursor">
+  </picture>&nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/icons/grok-dark.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/icons/grok-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/icons/grok-dark-pulse.svg">
+    <img src="assets/icons/grok-light-pulse.svg" width="30" height="30" alt="Grok">
+  </picture>&nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/icons/windsurf-dark.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/icons/windsurf-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/icons/windsurf-dark-pulse.svg">
+    <img src="assets/icons/windsurf-light-pulse.svg" width="30" height="30" alt="Windsurf">
+  </picture>
+</p>
 
 # Not Another UI Skill
 
@@ -21,7 +51,7 @@ The agent should be able to show the route, cite the references it used, and wal
 
 ## Reference library
 
-The [library guide](docs/reference-library.md) explains how the pages were captured, how to search them, and where to keep your own local recordings.
+Download desktop and mobile screenshots and silent scroll clips for 226 pages from the [reference media release](https://github.com/evan-william/not-another-ui-skill/releases/tag/reference-media-2026-12). The [library guide](docs/reference-library.md) explains how to search the catalog and reproduce a capture.
 
 ```sh
 python skills/ui-reference-library/scripts/search.py pricing google
@@ -29,4 +59,4 @@ python skills/ui-reference-library/scripts/search.py pricing google
 
 ## Contributing
 
-The [original briefs](<iniital prompts/BACA-DULU.md>) describe the first pass at the project. The active instructions live under [skills/](skills/). See [Contributing](CONTRIBUTING.md) to add a case or check the pack locally.
+See [Contributing](CONTRIBUTING.md) to add a case or check the pack locally.
