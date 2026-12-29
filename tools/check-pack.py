@@ -1,0 +1,31 @@
+"""Check skill metadata, local Markdown links, and catalog structure."""
+
+import json
+from pathlib import Path
+import re
+from urllib.parse import unquote, urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
+assert len(skills) == 26, f"Expected 26 skills, found {len(skills)}"
+for path in skills:
+    text = path.read_text(encoding="utf-8")
+    assert text.startswith(f"---\nname: {path.parent.name}\ndescription: "), path
+    assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.parent.name), path
+    assert "\n---\n" in text[4:] and len(text.splitlines()) >= 8, path
+for path in [*skills, *ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md")]:
+    for link in re.findall(r"\]\((<[^>]+>|[^\s)]+)\)", path.read_text(encoding="utf-8")):
+        parsed = urlsplit(link.strip("<>"))
+        if not parsed.scheme and parsed.path:
+            assert (path.parent / unquote(parsed.path)).exists(), (path, link)
+catalog = ROOT / "skills/ui-reference-library/references/catalog.jsonl"
+rows = [json.loads(line) for line in catalog.read_text(encoding="utf-8").splitlines()]
+assert rows and len(rows) == len({row["id"] for row in rows})
+for row in rows:
+    assert urlsplit(row["url"]).scheme == "https", row["id"]
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["observedAt"]), row["id"]
+    assert set(row["metrics"]) == {"desktop", "mobile"}, row["id"]
+for asset in ("banner.png", "banner.gif"):
+    assert (ROOT / "assets" / asset).stat().st_size > 1024, asset
+print(f"Checked {len(skills)} skills, local Markdown links, banner assets, and {len(rows)} catalog entries.")

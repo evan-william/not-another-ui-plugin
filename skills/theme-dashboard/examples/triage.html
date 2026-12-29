@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch queue</title>
+<style>
+  :root { color-scheme: light; --ink: #172920; --muted: #4b6154; --line: #c4d2c7; --paper: #f1f5ef; --accent: #284f3c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui; }
+  main { max-width: 64rem; margin: 0 auto; padding: clamp(1rem, 5vw, 4rem); }
+  header { margin-bottom: 2rem; }
+  h1 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -.05em; line-height: 1.05; }
+  p { margin: .65rem 0 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+  label { font-weight: 600; }
+  select { min-height: 2.75rem; padding: .375rem .7rem; font: inherit; border: 1px solid #647b6b; border-radius: .35rem; background: white; color: var(--ink); }
+  :focus-visible { outline: 3px solid #276b50; outline-offset: 4px; }
+  output { color: var(--muted); font-variant-numeric: tabular-nums; }
+  ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(7rem, .48fr) minmax(8rem, .72fr); align-items: center; gap: .75rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  li[hidden], p[hidden] { display: none; }
+  small { display: block; margin-top: .16rem; color: var(--muted); }
+  b { font-weight: 600; }
+  .badge { justify-self: start; border-radius: 1rem; padding: .1rem .65rem; background: #e2ede4; color: var(--accent); font-size: .875rem; }
+  [data-state="overdue"] .badge { background: #f6ddd3; color: #722819; }
+  @media (max-width: 37rem) {
+    li { grid-template-columns: minmax(0, 1fr) auto; }
+    li > span:last-child { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+  }
+</style>
+<main>
+  <header>
+    <h1>Dispatch queue</h1>
+    <p>Sample shift · Jakarta · last update <time datetime="09:40+07:00">09:40 WIB</time></p>
+  </header>
+  <div class="toolbar">
+    <label for="state">Status</label>
+    <select id="state" aria-controls="shipments">
+      <option value="all">All shipments</option>
+      <option value="overdue">Overdue</option>
+      <option value="today">Due today</option>
+      <option value="ready">Ready</option>
+    </select>
+    <output role="status" aria-live="polite" id="count">3 shipments</output>
+  </div>
+  <ul id="shipments">
+    <li data-state="overdue"><span><b>JK–014 · Tebet</b><small>North hub</small></span><span class="badge">Overdue</span><span>Handoff at 09:15</span></li>
+    <li data-state="today"><span><b>JK–021 · Kemang</b><small>South hub</small></span><span class="badge">Due today</span><span>Handoff at 10:30</span></li>
+    <li data-state="today"><span><b>JK–027 · Menteng</b><small>Central hub</small></span><span class="badge">Due today</span><span>Handoff at 11:00</span></li>
+  </ul>
+  <p id="empty" hidden>No shipments match this status. Pick another status to see the queue.</p>
+</main>
+<script>
+  const select = document.querySelector('#state')
+  const rows = Array.from(document.querySelectorAll('#shipments li'))
+  const count = document.querySelector('#count')
+  const empty = document.querySelector('#empty')
+
+  select.addEventListener('change', () => {
+    for (const row of rows) {
+      row.hidden = select.value !== 'all' && row.dataset.state !== select.value
+    }
+    const visible = rows.filter(row => !row.hidden).length
+    count.textContent = visible === 1 ? '1 shipment' : visible + ' shipments'
+    empty.hidden = visible !== 0
+  })
+</script>
+</html>

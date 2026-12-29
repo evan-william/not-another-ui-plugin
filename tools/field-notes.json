@@ -1,0 +1,26 @@
+{
+  "excluded": [
+    "apple-com-accessibility",
+    "apple-com-airpods-max",
+    "apple-com-environment",
+    "apple-com-retail",
+    "google-com-chrome",
+    "google-com-chrome-safety",
+    "google-com-maps-about",
+    "spotify-com-us-premium",
+    "store-google-com-us-category-phones"
+  ],
+  "reviewed": {
+    "apple-com-airpods-pro": "The opening frame puts the product in the center, then anchors the headline and compact price-and-buy group along the bottom. The pause control sits next to the moving surface. Keep control of motion visible and place the purchase decision where the introductory story ends.",
+    "store-google-com-us-product-pixel-10-pro": "The first screen places the price, buy button, finish controls, and selected phone render inside one panel. Group selectors and the preview when a choice should produce immediate visual feedback.",
+    "about-netflix-com-en": "A short centered headline stands against a dark field with color at the sides. The framing works when the visitor only needs one thought from the first screen.",
+    "aboutamazon-com-home": "The lead story has a wide editorial frame and the shorter headlines sit in a separate column. Use that split when editors pick one front-page story while keeping recent coverage visible.",
+    "meta-com-quest": "The large product image and two actions share a single viewport. Give the introduction and the shopping action separate weights when visitors need to understand a device before comparing models.",
+    "workspace-google-com-pricing-html": "Four plans share row order and a billing control on desktop. At a narrow width, one readable plan fills the capture. Keep the selected billing period understandable when the comparison collapses.",
+    "apple-com-iphone-air": "The hero uses a wide side profile on desktop and reorients the product vertically on mobile. Tell the same product story with a composition built for each viewport.",
+    "apple-com-ipad-compare": "Three model previews align on desktop and two fit on mobile. Put common model controls at the same level and reduce the number of items shown at once when details would get cramped.",
+    "apple-com-apple-vision-pro": "The portrait crop changes with the viewport and the product name moves below the face on the narrow view. Check both art direction and text placement when a subject is central to the composition.",
+    "artists-spotify-com-home": "Four navigation prompts spread across the desktop hero and become full-width rows on mobile. Stack distinct destinations when their labels would otherwise compete for horizontal space.",
+    "ads-spotify-com-en-us-ad-experiences": "The product examples sit beside the introduction on desktop and beneath it on mobile. Use a tight group of representative outputs when the offer is easier to understand by seeing it."
+  }
+}
