@@ -97,6 +97,12 @@ skills/<skill-name>/
 
 ---
 
+## Contributing
+
+Bug reports, before/after UI comparisons, and skill improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for skill conventions and PR guidelines, and [SECURITY.md](SECURITY.md) for reporting security issues privately.
+
+---
+
 ## License
 
 [MIT](LICENSE)
