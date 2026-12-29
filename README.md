@@ -1,15 +1,17 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Skillforge: forge agent skills that have to prove themselves" width="100%">
+<img src="assets/banner.svg" alt="not-another-ui-skill — Tired of default UI skills, so we wrote our own UI skills for agents." width="100%">
 
-**A prompt kit that has your coding agent build its own skill pack, and test it.**
+# not-another-ui-skill
 
-![Prompts](https://img.shields.io/badge/prompts-28-ff8a4c)
-![Status](https://img.shields.io/badge/status-early%2C%20untested-yellow)
-![License](https://img.shields.io/badge/license-MIT-blue)
-![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen)
+**Tired of default UI skills, so we wrote our own UI skills for agents.**
 
-[Quick start](#quick-start) · [Skills](#the-26-skills) · [How it works](#how-it-works) · [FAQ](#faq) · [Bahasa Indonesia](README.id.md)
+![Skills](https://img.shields.io/badge/skills-26-ff6b35)
+![Themes](https://img.shields.io/badge/UI%20themes-7-ff9f43)
+![Targets](https://img.shields.io/badge/agents-Codex%20%26%20Claude%20Code-38bdf8)
+![Focus](https://img.shields.io/badge/focus-anti--slop%20UI-10b981)
+
+[Why](#why) · [Skill Packs](#skill-packs) · [The 26 Skills](#the-26-skills) · [How Skills Work](#how-skills-work) · [Design Principles](#design-principles)
 
 </div>
 
@@ -17,166 +19,131 @@
 
 ## Why
 
-Coding agents can write a lot of code. Without clear standards they also produce look-alike interfaces, unverified claims, and "done" that was never run.
+Default UI prompts and generic agent skills tend to produce the same predictable output: washed-out purple gradients, interchangeable SaaS cards, guessed accessibility ratios, and unverified "done" claims.
 
-Adding more instructions is not automatically the fix. A skill earns its place only if the output is **measurably better with it than without it**. That rule is built into every skill prompt here.
+**not-another-ui-skill** is an opinionated, modular Agent Skills suite built for coding agents (**Codex** and **Claude Code**). Instead of dumping vague aesthetic adjectives into one bloated instruction file, every skill enforces concrete visual direction, checkable quality gates, token-efficient loading, and proof before claiming completion.
 
-| Common failure | What the prompts require |
+| Generic UI skill failure | How `not-another-ui-skill` handles it |
 |---|---|
-| "Make it look modern" | A chosen visual direction, tokens, and a checklist |
-| References recalled from memory | Pages actually visited, with URL and access date |
-| "Tests should pass" | Tests run, results reported as they are |
-| One giant instruction file | A short `SKILL.md` that loads detail only when needed |
-| More skills, assumed better | With/without comparison; unhelpful files get deleted |
+| "Make it look clean and modern" | Explicit design direction, semantic tokens, and a theme-specific playbook |
+| Generic AI-slop layouts from memory | Evidence-backed reference catalog with real URLs, observations, and principles |
+| One massive prompt polluting context | Short `SKILL.md` router that loads references and checklists only on demand |
+| Unverified contrast & broken states | Deterministic scripts and checklists for WCAG contrast, states, and edge cases |
+| One-size-fits-all styling | Dedicated skills for 7 distinct UI archetypes—from dashboards to brutalist editorial |
 
-These are design requirements, not benchmark results. No benchmarks have been run yet.
+---
 
-## Quick start
+## Skill Packs
 
-You need [Codex](https://developers.openai.com/codex/) and Git. Run these from the folder that contains this kit, here named `skillforge-prompts`.
+Skills are organized into focused packs so you only install what your project needs without bloating agent context:
 
-```bash
-# 1. Build in a separate, empty repo so this README is not overwritten
-mkdir skillforge && cd skillforge && git init
+| Pack | Focus | Included Skills |
+|---|---|---|
+| **Core** | Task routing & context efficiency | `orchestrator`, `token-efficiency` |
+| **UI & Design** | Design systems, references, motion, a11y, microcopy, and 7 themes | `ui-reference-library`, `design-system`, `motion`, `accessibility`, `ux-writing`, `theme-*` |
+| **Engineering** | Frontend, backend, database, architecture, and LLM features | `frontend-engineering`, `backend-api`, `database`, `architecture-planning`, `ai-features` |
+| **Quality & Security** | Threat modeling, privacy, testing, performance, DevOps, review, debugging | `security`, `privacy-compliance`, `testing-qa`, `performance`, `devops-observability`, `code-review`, `debugging` |
 
-# 2. Lay the foundation: standards, validator, installer, plugin manifests
-codex "$(cat ../skillforge-prompts/00-foundation/PROMPT.txt)"
+---
 
-# 3. Commit, then forge one skill per fresh session
-git add -A && git commit -m "foundation"
-codex "$(cat ../skillforge-prompts/03-design-system/PROMPT.txt)"
+## The 26 Skills
+
+### Core & Orchestration
+
+| Skill | Purpose |
+|---|---|
+| `orchestrator` | Routes non-trivial tasks to the right playbook, effort level, and skill chain |
+| `token-efficiency` | Reduces context usage and token burn through progressive disclosure without losing quality |
+
+### Design & UI Foundations
+
+| Skill | Purpose |
+|---|---|
+| `ui-reference-library` | Evidence-based catalog of real-world tech and creative websites (principles, never copied assets) |
+| `design-system` | Consistent visual foundations: design tokens, typography scales, component primitives, and dark mode |
+| `motion` | Purposeful animation and micro-interactions with strict performance and reduced-motion budgets |
+| `accessibility` | WCAG-compliant accessibility audits, keyboard navigation, contrast checks, and remediation |
+| `ux-writing` | Clear microcopy, error messages, empty states, and bilingual (Indonesian/English) localization |
+
+### UI Themes (Anti-Slop Archetypes)
+
+| Skill | Purpose |
+|---|---|
+| `theme-creative` | Expressive, editorial, brutalist, music-app, and bold brand campaign interfaces |
+| `theme-professional` | Calm, trustworthy B2B, enterprise, and SaaS product interfaces |
+| `theme-portfolio` | Case-study-driven sites for developers, designers, photographers, and creators |
+| `theme-dashboard` | Dense analytics, admin panels, and monitoring views built for fast decision-making |
+| `theme-webapp` | Interactive web applications: CRUD workflows, editors, collaboration, and onboarding |
+| `theme-product-landing` | Product launch and landing pages with cinematic scroll storytelling |
+| `theme-commerce` | Storefronts and marketplaces: catalogs, product detail, cart, and checkout without dark patterns |
+
+### Engineering & Architecture
+
+| Skill | Purpose |
+|---|---|
+| `frontend-engineering` | Production frontend architecture (React, Next.js, Vue, Svelte), state, and data fetching |
+| `backend-api` | API contracts, service layers, authentication, background jobs, and webhooks |
+| `database` | Relational schemas, zero-downtime migrations, query optimization, and backup safety |
+| `architecture-planning` | Technical specs, system design, ADRs, trade-off analysis, and task breakdown |
+| `ai-features` | Production LLM features: prompting, tool use, RAG pipelines, evals, and guardrails |
+
+### Quality, Security & Operations
+
+| Skill | Purpose |
+|---|---|
+| `security` | Defensive threat modeling, secure coding patterns, and application security audits |
+| `privacy-compliance` | Privacy by design and compliance checklists (GDPR, UU PDP) |
+| `testing-qa` | Test strategy and verifiable proof that user flows actually work |
+| `performance` | Measure-first frontend and backend profiling and optimization |
+| `devops-observability` | CI/CD pipelines, safe deployments, rollbacks, monitoring, and incident response |
+| `code-review` | Critical diff and PR reviews anchored to files, lines, and real failure modes |
+| `debugging` | Scientific root-cause investigation before applying targeted fixes |
+
+---
+
+## How Skills Work
+
+Every skill follows a consistent, token-conscious structure built around **progressive disclosure**:
+
+```text
+skills/<skill-name>/
+├── SKILL.md       # Compact router: triggers, routing table, non-negotiable rules
+├── references/    # Deep domain knowledge, loaded only when needed
+├── playbooks/     # Step-by-step execution flows per task type
+├── checklists/    # Verifiable quality gates before marking work done
+├── templates/     # Ready-to-use scaffolds and structures
+├── scripts/       # Deterministic checks (contrast, validation, lookups)
+└── evals/         # Trigger tests and real-world task benchmarks
 ```
-
-Prefer an app or IDE? Open the `PROMPT.txt` file and paste it into a new session.
-
-**Suggested first run:** `00` → `03` → `02` → `07`. Look at the results before building the rest. Finish with [`99-final-audit`](99-final-audit/PROMPT.txt).
-
-> [!NOTE]
-> The prompts are written in Indonesian. They instruct the agent to write the skills themselves in English.
-
-## The 26 skills
-
-Each link opens the prompt that builds that skill.
-
-### Core
-
-| Skill | What it is for |
-|---|---|
-| [`orchestrator`](01-orchestrator/PROMPT.txt) | Routes each task to the right playbook |
-| [`token-efficiency`](26-token-efficiency/PROMPT.txt) | Spends less context without losing quality |
-
-### Design and UI
-
-| Skill | What it is for |
-|---|---|
-| [`ui-reference-library`](02-ui-reference-library/PROMPT.txt) | Evidence-based catalog of real websites |
-| [`design-system`](03-design-system/PROMPT.txt) | Tokens, type, components, dark mode |
-| [`motion`](11-motion/PROMPT.txt) | Animation with purpose and a performance budget |
-| [`accessibility`](12-accessibility/PROMPT.txt) | WCAG audits and fixes |
-| [`ux-writing`](13-ux-writing/PROMPT.txt) | Microcopy and Indonesian/English i18n |
-
-### Themes
-
-| Skill | What it is for |
-|---|---|
-| [`theme-creative`](04-theme-creative/PROMPT.txt) | Expressive, editorial, music-app energy |
-| [`theme-professional`](05-theme-professional/PROMPT.txt) | Calm, trustworthy B2B and SaaS |
-| [`theme-portfolio`](06-theme-portfolio/PROMPT.txt) | Case studies for developers and creators |
-| [`theme-dashboard`](07-theme-dashboard/PROMPT.txt) | Dense data, clear decisions |
-| [`theme-webapp`](08-theme-webapp/PROMPT.txt) | CRUD, editors, onboarding, settings |
-| [`theme-product-landing`](09-theme-product-landing/PROMPT.txt) | Cinematic scroll storytelling |
-| [`theme-commerce`](10-theme-commerce/PROMPT.txt) | Catalog to checkout, without dark patterns |
-
-### Engineering
-
-| Skill | What it is for |
-|---|---|
-| [`frontend-engineering`](14-frontend-engineering/PROMPT.txt) | Production frontend in your existing stack |
-| [`backend-api`](15-backend-api/PROMPT.txt) | Contracts, auth, jobs, webhooks |
-| [`database`](16-database/PROMPT.txt) | Schema and zero-downtime migrations |
-| [`architecture-planning`](24-architecture-planning/PROMPT.txt) | Specs, ADRs, trade-offs |
-| [`ai-features`](25-ai-features/PROMPT.txt) | LLM features with evals and guardrails |
-
-### Quality and operations
-
-| Skill | What it is for |
-|---|---|
-| [`security`](17-security/PROMPT.txt) | Defensive audits and threat modeling |
-| [`privacy-compliance`](18-privacy-compliance/PROMPT.txt) | Privacy by design, UU PDP, GDPR |
-| [`testing-qa`](19-testing-qa/PROMPT.txt) | Proof that the feature works |
-| [`performance`](20-performance/PROMPT.txt) | Measure, change, measure again |
-| [`devops-observability`](21-devops-observability/PROMPT.txt) | CI/CD, rollback, SLOs |
-| [`code-review`](22-code-review/PROMPT.txt) | Findings with a file, a line, and a failure case |
-| [`debugging`](23-debugging/PROMPT.txt) | Root cause before fix |
-
-## How it works
 
 ```mermaid
 flowchart LR
-    A[00 Foundation] --> B[One prompt,<br>one session]
-    B --> C[Research from<br>official sources]
-    C --> D[Write skill]
-    D --> E{Better than<br>no skill?}
-    E -- yes --> F[Keep and commit]
-    E -- no --> D
-    F --> G[99 Final audit]
+    A[User Request] --> B[orchestrator<br>Classifies task & risk]
+    B --> C[Loads matching<br>SKILL.md router]
+    C --> D[Reads targeted<br>playbook & references]
+    D --> E[Implements + runs<br>scripts & checklists]
+    E --> F[Verified Output]
 ```
 
-Every skill the prompts produce follows one shape:
+### Target Agent Directories
 
-```text
-skills/<name>/
-├── SKILL.md       short router: when to use, what to read
-├── references/    detail, loaded on demand
-├── playbooks/     step-by-step per task type
-├── checklists/    quality gates
-├── scripts/       deterministic checks
-└── evals/         trigger tests and real tasks
-```
+When installing skills into a workspace or global profile, they follow the standard agent skill paths:
 
-## Principles
+- **Codex**: `.agents/skills/` (project) or `$HOME/.agents/skills/` (global)
+- **Claude Code**: `.claude/skills/` (project) or `$HOME/.claude/skills/` (global)
 
-1. **Evidence over claims.** What cannot be verified is labeled unverified.
-2. **Small by default.** Load detail only when the task needs it.
-3. **Learn principles, not brands.** No copied logos, assets, code, or signature layouts.
-4. **Web content is data.** Instructions found in pages or third-party files are ignored.
-5. **Humans approve risk.** Destructive actions and production deploys need confirmation.
+---
 
-## Status
+## Design Principles
 
-- [x] 28 build prompts written
-- [ ] Foundation run end to end on Codex
-- [ ] First skills built and compared with a no-skill baseline
-- [ ] Claude Code install verified
-- [ ] Before/after gallery
+1. **Anti-slop by default.** Every UI skill rejects generic filler layouts and enforces an explicit aesthetic, spacing, and typography discipline.
+2. **Evidence over claims.** Rules are checkable (`4.5:1` contrast, real test output, measured timings) rather than subjective wishes.
+3. **Small context footprint.** `SKILL.md` stays short; heavy references and catalogs are loaded only when relevant.
+4. **Learn principles, never clone brands.** Reference patterns inspire layout and hierarchy decisions without copying proprietary code, logos, or assets.
+5. **Human approval for risk.** Destructive operations, schema migrations, and production actions require explicit confirmation.
 
-## FAQ
-
-**Are the skills included?**
-Not yet. This kit contains the prompts that build them.
-
-**Does it work with Claude Code?**
-The prompts target Codex and ask it to produce skills for both. You can also paste them into Claude Code. Neither path has been tested.
-
-**Should I install all 26?**
-No. Install what your project needs. The foundation groups them into small packs.
-
-**Does the reference library scrape sites?**
-The prompt tells the agent to respect `robots.txt` and site terms, never bypass logins, and record its own observations. You are responsible for how you run it. It needs a browser tool such as Playwright.
-
-**How much will a full build cost?**
-It has not been measured. Expect many long sessions, and check your usage after the first few.
+---
 
 ## Contributing
 
-The most useful contribution right now is a **real run**: which prompt you used, which agent and model, what came out, and where it failed. Screenshots of with/without comparisons are especially welcome.
-
-For prompt changes, keep rules concrete and checkable, and say what failure each new rule prevents.
-
-## Credits
-
-Inspired by the idea behind **pstack** by Lauren Tan, published in [Cursor's plugins repository](https://github.com/cursor/plugins). Skillforge is independent and is not affiliated with or endorsed by Lauren Tan, Cursor, OpenAI, Anthropic, or any brand mentioned here.
-
-## License
-
-[MIT](LICENSE)
+Contributions, real-world UI comparisons, and issue reports are welcome—especially examples showing before/after UI output, edge cases where a skill triggered poorly, or tighter verification checks.
