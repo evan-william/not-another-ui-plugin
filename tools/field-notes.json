@@ -3,10 +3,24 @@
     "apple-com-accessibility",
     "apple-com-airpods-max",
     "apple-com-environment",
+    "apple-com-ipad-air",
+    "apple-com-iphone-17",
     "apple-com-retail",
+    "apple-com-today",
+    "cloud-google-com-certification",
+    "cloud-google-com-marketplace",
+    "developer-apple-com-accessibility",
+    "developer-apple-com-design-tips",
+    "developer-apple-com-swiftui",
+    "developers-google-com-maps",
+    "developers-google-com-profile",
     "google-com-chrome",
+    "google-com-chrome-downloads",
     "google-com-chrome-safety",
+    "google-com-chromebook-chromebookplus",
+    "google-com-chromebook-perks",
     "google-com-maps-about",
+    "google-com-maps-about-treks",
     "spotify-com-us-premium",
     "store-google-com-us-category-phones"
   ],
@@ -21,6 +35,11 @@
     "apple-com-ipad-compare": "Three model previews align on desktop and two fit on mobile. Put common model controls at the same level and reduce the number of items shown at once when details would get cramped.",
     "apple-com-apple-vision-pro": "The portrait crop changes with the viewport and the product name moves below the face on the narrow view. Check both art direction and text placement when a subject is central to the composition.",
     "artists-spotify-com-home": "Four navigation prompts spread across the desktop hero and become full-width rows on mobile. Stack distinct destinations when their labels would otherwise compete for horizontal space.",
-    "ads-spotify-com-en-us-ad-experiences": "The product examples sit beside the introduction on desktop and beneath it on mobile. Use a tight group of representative outputs when the offer is easier to understand by seeing it."
+    "ads-spotify-com-en-us-ad-experiences": "The product examples sit beside the introduction on desktop and beneath it on mobile. Use a tight group of representative outputs when the offer is easier to understand by seeing it.",
+    "developer-apple-com-sf-symbols": "A tinted panel introduces one tool before its application preview. The mobile layout keeps the icon and lead text together ahead of the preview. Show a clear example of the tool without interrupting the introduction.",
+    "developers-google-com-learn": "The desktop row holds three learning cards beneath one featured item. A narrow viewport stacks the cards with their artwork intact. Keep the title and illustration attached when a card list reflows.",
+    "meta-com-quest-compare": "Product pictures, release names, summaries, and actions line up in repeatable rows. The narrow view shows fewer models side by side. Keep the same attributes aligned so a shopper can compare without remembering the previous screen.",
+    "aws-amazon-com-api-gateway": "The opening area presents the product, a single main action, and a quick route to its explanation. Separating orientation from the longer explanation lets returning visitors act without reading the whole overview.",
+    "spotify-com-us-student": "Desktop places the artwork beside the eligibility pitch. Mobile keeps the title and primary action together. For a targeted plan, keep the eligibility qualifier next to the action across sizes."
   }
 }
