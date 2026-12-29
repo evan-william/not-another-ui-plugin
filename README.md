@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="not-another-ui-skill — Tired of default UI skills, so we wrote our own UI skills for agents." width="100%">
+<img src="assets/banner.gif" alt="not-another-ui-skill — Tired of default UI skills, so we wrote our own UI skills for agents." width="100%">
 
 # not-another-ui-skill
 
