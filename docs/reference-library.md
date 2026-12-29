@@ -11,11 +11,11 @@ Results match every term across brand, title, category, URL, and any field note.
 
 ## Evidence
 
-Every indexed page has a desktop screenshot at 1440 × 900, a mobile screenshot at 390 × 844, and a silent desktop scroll clip. The [reference media release](https://github.com/evan-william/not-another-ui-skill/releases/tag/reference-media-2026-12) has one ZIP per company. Each ZIP includes the source URLs and capture dates. Its page folders match the IDs in the catalog.
+Each catalog entry comes from a desktop screenshot at 1440 × 900, a mobile screenshot at 390 × 844, and a silent desktop scroll clip. The capture folders in `.reference-cache/` use the IDs in the catalog.
 
 Hand-reviewed entries carry a field note. Other entries carry browser measurements and a source URL for further review.
 
-For local use, extract the page folders into `.reference-cache/`. To run the capture program yourself, install Chromium and the Playwright video dependency. The program also uses curl to check robots directives.
+To run the capture program yourself, install Chromium and the Playwright video dependency. The program also uses curl to check robots directives.
 
 ```sh
 npm install --no-save playwright

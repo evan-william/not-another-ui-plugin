@@ -51,7 +51,7 @@ The agent should be able to show the route, cite the references it used, and wal
 
 ## Reference library
 
-Download desktop and mobile screenshots and silent scroll clips for 226 pages from the [reference media release](https://github.com/evan-william/not-another-ui-skill/releases/tag/reference-media-2026-12). The [library guide](docs/reference-library.md) explains how to search the catalog and reproduce a capture.
+The [reference catalog](skills/ui-reference-library/references/catalog.jsonl) covers 226 pages. The [library guide](docs/reference-library.md) explains how to search the catalog and capture desktop screenshots, mobile screenshots, and silent scroll clips.
 
 ```sh
 python skills/ui-reference-library/scripts/search.py pricing google
