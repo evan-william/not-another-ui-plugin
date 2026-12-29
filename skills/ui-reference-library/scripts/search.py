@@ -22,7 +22,7 @@ def main():
             results.append(item)
     results.sort(key=lambda item: (not bool(item.get("note")), item["brand"], item["title"]))
     for item in results[:args.limit]:
-        print(f'{item["title"]} ({item["brand"]}, {item["observedAt"]})')
+        print(f'{item["title"]} ({item["brand"]}, {item["observedAt"]}) [{item["id"]}]')
         print(item["url"])
         if item.get("note"):
             print(item["note"])

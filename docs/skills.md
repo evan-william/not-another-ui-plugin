@@ -5,6 +5,7 @@ Start with the closest playbook. Open the others as the work calls for them.
 | Skill | Use it to |
 | --- | --- |
 | [ui-reference-library](../skills/ui-reference-library/SKILL.md) | Find examples for a concrete design question. |
+| [game-ui](../skills/game-ui/SKILL.md) | Design game HUDs, menus, maps, inventories, and companion apps across input methods. |
 | [orchestrator](../skills/orchestrator/SKILL.md) | Route a request to the smallest set of UI, implementation, and verification skills. |
 | [design-system](../skills/design-system/SKILL.md) | Turn an existing interface or visual brief into a consistent token and component system. |
 | [theme-creative](../skills/theme-creative/SKILL.md) | Design expressive editorial or studio sites with strong type, art direction, and composition. |

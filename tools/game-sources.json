@@ -1,0 +1,19 @@
+{
+  "cinematic": ["red-dead-redemption-2", "cyberpunk-2077", "watch-dogs-2", "watch-dogs-legion", "death-stranding", "marvels-spider-man", "control", "starfield", "hitman-2"],
+  "cozy-pixel": ["stardew-valley", "animal-crossing-new-horizons", "va-11-hall-a-cyberpunk-bartender-action", "minit", "cadence-of-hyrule-crypt-of-the-necrodancer-featuring-the-legend-of-zelda"],
+  "voxel-sandbox": ["dragon-quest-builders-2", "portal-knights"],
+  "dungeon": ["diablo-iii", "diablo-ii-resurrected-technical-alpha", "diablo-iv-beta", "dungeon-of-the-endless", "elden-ring", "pokemon-mystery-dungeon-rescue-team-dx", "sekiro-shadows-die-twice"],
+  "roguelite": ["hades", "rogue-legacy", "streets-of-rogue", "slay-the-spire-2", "dungeon-of-the-endless"],
+  "life-sim": ["the-sims-4", "animal-crossing-new-horizons", "stardew-valley"],
+  "management": ["cities-skylines", "frostpunk", "mini-metro", "sid-meiers-civilization-vi", "totally-accurate-battle-simulator"],
+  "space-sci-fi": ["no-mans-sky", "the-outer-worlds", "starfield", "destiny-2", "warframe", "halo-infinite"],
+  "racing-sports": ["trackmania-turbo", "f1-2019", "rocket-league", "super-mario-kart", "roller-champions", "mario-sonic-at-the-olympic-games-tokyo-2020"],
+  "tactics": ["into-the-breach", "xcom-2", "sid-meiers-civilization-vi"],
+  "card-tabletop": ["slay-the-spire", "slay-the-spire-2", "armello", "meteorfall-krumits-tale"],
+  "platformer": ["celeste", "hollow-knight", "sonic-mania", "super-mario-odyssey", "super-mario-3d-world"],
+  "puzzle-minimal": ["portal-2", "mini-metro", "tricky-towers"],
+  "horror": ["resident-evil-2", "metro-2033-redux", "metro-exodus", "resident-evil-requiem"],
+  "party-social": ["overcooked", "overcooked-2", "super-mario-party", "splatoon-2", "fortnite"],
+  "tactical-hud": ["apex-legends", "overwatch", "overwatch-2", "helldivers", "doom-eternal", "halo-infinite"],
+  "adventure": ["the-legend-of-zelda-breath-of-the-wild", "the-legend-of-zelda-tears-of-the-kingdom", "batman-arkham-knight", "sifu"]
+}

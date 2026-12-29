@@ -21,6 +21,7 @@ const brandDomains = {
   Amazon: ['amazon.com', 'aboutamazon.com'],
   Netflix: ['netflix.com'],
   Spotify: ['spotify.com'],
+  'Game UI': ['interfaceingame.com'],
 }
 const robots = new Map()
 const run = promisify(execFile)
@@ -101,8 +102,16 @@ async function open(browser, entry, viewport, recordVideo) {
     }
   })
   await page.route('**/*', async route => {
-    if (route.request().isNavigationRequest() && route.request().frame() === page.mainFrame()) {
-      const url = route.request().url()
+    const request = route.request()
+    const url = request.url()
+    if (entry.brand === 'Game UI') {
+      const source = new URL(url)
+      if (!isBrandUrl(url, entry.brand) || request.resourceType() === 'media' ||
+          /\.(mp[34]|m3u8|webm|wav|ogg|mov|m4[av])$/i.test(source.pathname)) {
+        return route.abort()
+      }
+    }
+    if (request.isNavigationRequest() && request.frame() === page.mainFrame()) {
       if (!isBrandUrl(url, entry.brand) || !(await permits(url))) return route.abort()
     }
     await route.continue()
@@ -169,15 +178,24 @@ async function capture(browser, entry) {
   const video = page.video()
   try {
     url = page.url()
+    if (entry.brand === 'Game UI') {
+      await page.locator('article.item--image.item--screenshots').first().scrollIntoViewIfNeeded()
+      await page.waitForTimeout(550)
+    }
     metrics = await measure(page)
     if (!metrics.title || (!metrics.heading && !metrics.main && metrics.headings < 1)) throw new Error('No usable content')
     await page.screenshot({ path: join(folder, 'desktop.jpg'), quality: 82, timeout: 9000 })
-    await page.evaluate(async () => {
-      for (let frame = 0; frame < 32; frame++) {
+    const scroll = count => page.evaluate(async frames => {
+      for (let frame = 0; frame < frames; frame++) {
         window.scrollBy(0, Math.max(5, innerHeight * 0.075))
         await new Promise(resolve => setTimeout(resolve, 55))
       }
-    })
+    }, count)
+    await scroll(16)
+    if (entry.brand === 'Game UI') {
+      await page.screenshot({ path: join(folder, 'midpoint.jpg'), quality: 82, timeout: 9000 })
+    }
+    await scroll(16)
     await page.waitForTimeout(400)
   } finally {
     await context.close()
@@ -194,7 +212,8 @@ async function capture(browser, entry) {
   }
   const evidence = { ...entry, resolvedUrl: url, observedAt: new Date().toISOString().slice(0, 10),
     metrics: { desktop: metrics, mobile: mobileMetrics },
-    media: ['desktop.jpg', 'mobile.jpg', 'scroll.webm'],
+    media: ['desktop.jpg', 'mobile.jpg', 'scroll.webm',
+      ...(entry.brand === 'Game UI' ? ['midpoint.jpg'] : [])],
   }
   await writeFile(join(folder, 'evidence.json'), JSON.stringify(evidence, null, 2) + '\n')
   return evidence

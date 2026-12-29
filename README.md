@@ -41,7 +41,15 @@ Agents tend to make the same layout decisions when the brief says “make it loo
 
 Copy the skill folders you want into your agent's skills directory and start a new session. For Codex, use `~/.agents/skills/` or put the folders under `.agents/skills/` in a single project. Copy the whole folder so any scripts and references come with it.
 
-Start with [orchestrator](skills/orchestrator/SKILL.md), [design-system](skills/design-system/SKILL.md), and [ui-reference-library](skills/ui-reference-library/SKILL.md). The [skill index](docs/skills.md) lists all 26 playbooks.
+Start with [orchestrator](skills/orchestrator/SKILL.md), [design-system](skills/design-system/SKILL.md), and [ui-reference-library](skills/ui-reference-library/SKILL.md). The [skill index](docs/skills.md) lists all 27 playbooks.
+
+## Game UI
+
+Use [game-ui](skills/game-ui/SKILL.md) for interfaces in browser games, desktop games, and game companion apps. It covers HUDs, inventories, maps, settings, and input across keyboard, controller, and touch. The [game reference guide](docs/game-references.md) explains the catalog and the visual archive layout.
+
+```sh
+python skills/game-ui/scripts/search.py inventory --theme voxel-sandbox
+```
 
 ## Try it
 

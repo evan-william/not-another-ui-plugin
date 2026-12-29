@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay locker</title>
+<style>
+  :root { color-scheme: dark; --page: #121a22; --panel: #192631; --ink: #eff3f5; --quiet: #b9c9d0; --line: #526572; --accent: #9fe1cf; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui; }
+  main { max-width: 58rem; margin-inline: auto; padding: clamp(1rem, 5vw, 4rem); }
+  h1, h2, p { margin: 0; }
+  h1 { margin-block: .25rem .55rem; font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1; letter-spacing: -.04em; }
+  h2 { font-size: 1.2rem; }
+  .sub, .details { color: var(--quiet); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: .8rem; margin-block: 1.8rem .85rem; }
+  section { padding: 1rem; background: var(--panel); border: 1px solid var(--line); }
+  ul { display: grid; gap: .5rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+  button { min-height: 2.75rem; color: var(--ink); font: inherit; border: 1px solid var(--line); background: var(--page); text-align: left; padding: .5rem .7rem; cursor: pointer; }
+  li button { display: flex; width: 100%; justify-content: space-between; gap: .5rem; }
+  [aria-pressed="true"], button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: .66; cursor: default; }
+  .details { margin-block: .5rem 1rem; }
+  .status { min-height: 1.5rem; color: var(--accent); }
+  @media (max-width: 38rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<main>
+  <header>
+    <p class="sub">Survey station / Deck 2</p>
+    <h1>Relay locker</h1>
+    <p>Equip one module before the next survey.</p>
+  </header>
+  <div class="grid">
+    <section aria-labelledby="modules">
+      <h2 id="modules">Modules</h2>
+      <ul id="options">
+        <li><button data-module="cell" aria-pressed="true">Reserve cell <span>Ready</span></button></li>
+        <li><button data-module="lens" aria-pressed="false">Signal lens <span>Ready</span></button></li>
+        <li><button data-module="beacon" aria-pressed="false">Survey beacon <span>Locked</span></button></li>
+      </ul>
+    </section>
+    <section aria-labelledby="selected">
+      <h2 id="selected">Reserve cell</h2>
+      <p class="details" id="details">Extends the scanner's reserve power by two minutes.</p>
+      <p class="details" id="slot">Equipped: none</p>
+      <button id="equip">Equip module</button>
+    </section>
+  </div>
+  <p class="status" id="result" role="status"></p>
+</main>
+<script>
+  const modules = {
+    cell: {name: 'Reserve cell', detail: "Extends the scanner's reserve power by two minutes."},
+    lens: {name: 'Signal lens', detail: 'Improves detection when a signal is faint.'},
+    beacon: {name: 'Survey beacon', detail: 'Complete the canyon survey to unlock this module.', locked: true},
+  }
+  const options = Array.from(document.querySelectorAll('[data-module]'))
+  const title = document.querySelector('#selected')
+  const details = document.querySelector('#details')
+  const slot = document.querySelector('#slot')
+  const equip = document.querySelector('#equip')
+  const result = document.querySelector('#result')
+  let selected = 'cell'
+  let equipped = null
+
+  function select(module) {
+    selected = module
+    options.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.module === module)))
+    const item = modules[module]
+    title.textContent = item.name
+    details.textContent = item.detail
+    equip.disabled = Boolean(item.locked) || equipped === module
+    equip.textContent = item.locked ? 'Module locked' : equipped === module ? 'Equipped' : 'Equip module'
+  }
+
+  options.forEach((option, index) => {
+    option.addEventListener('click', () => { result.textContent = ''; select(option.dataset.module) })
+    option.addEventListener('keydown', event => {
+      const direction = {ArrowDown: 1, ArrowUp: -1}[event.key]
+      if (!direction) return
+      event.preventDefault()
+      const next = options[(index + direction + options.length) % options.length]
+      next.focus()
+      next.click()
+    })
+  })
+  equip.addEventListener('click', () => {
+    if (modules[selected].locked || equipped === selected) return
+    equipped = selected
+    slot.textContent = 'Equipped: ' + modules[selected].name
+    result.textContent = modules[selected].name + ' equipped.'
+    select(selected)
+    options.find(option => option.dataset.module === selected).focus()
+  })
+</script>
+</html>
