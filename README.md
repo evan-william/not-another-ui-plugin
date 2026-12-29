@@ -35,7 +35,7 @@ Each skill uses progressive disclosure: a short `SKILL.md` router loads detailed
 |---|---|---|
 | `orchestrator` | Core | Routes non-trivial tasks to the right playbook, effort level, and skill chain |
 | `token-efficiency` | Core | Cuts context and token overhead through progressive disclosure without losing quality |
-| `ui-reference-library` | UI | Evidence-based catalog of real tech and creative sites—principles, never copied assets |
+| `ui-reference-library` | UI | Evidence-based catalog of real tech and creative sites (principles, never copied assets) |
 | `design-system` | UI | Semantic tokens, type scales, component primitives, and dark mode foundations |
 | `motion` | UI | Purposeful animations and micro-interactions with performance and reduced-motion budgets |
 | `accessibility` | UI | WCAG audits, keyboard flows, contrast checks, and remediation rules |

@@ -4,7 +4,7 @@
 
 Report security vulnerabilities privately through [GitHub's private vulnerability reporting form](https://github.com/evan-william/not-another-ui-skill/security/advisories/new).
 
-Please **do not** open a public GitHub issue for a security vulnerability—public issues expose details before a fix is available.
+Please **do not** open a public GitHub issue for a security vulnerability, as public issues expose details before a fix is available.
 
 When reporting, include:
 

@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions are welcome—from real-world UI before/after comparisons and tighter verification checks to bug reports when a skill triggers poorly.
+Contributions are welcome, from real-world UI before/after comparisons and tighter verification checks to bug reports when a skill triggers poorly.
 
 ## Ways to contribute
 
@@ -25,7 +25,7 @@ skills/<skill-name>/
 
 When adding or editing a skill:
 
-- **Frontmatter.** Include `name` (matching the folder name) and `description` (around 1–2 sentences, leading with trigger keywords and stating both when to use and when *not* to use the skill).
+- **Frontmatter.** Include `name` (matching the folder name) and `description` (around 1-2 sentences, leading with trigger keywords and stating both when to use and when *not* to use the skill).
 - **Single owner per rule.** Do not duplicate rules across multiple skills; cross-reference the owning skill instead.
 - **No copied brand assets.** Extract layout, hierarchy, and interaction principles from real-world references without copying proprietary code, logos, fonts, or illustrations.
 - **Safe scripts.** Scripts must stay offline/local unless explicitly scoped, never read credentials or environment secrets, and never run destructive commands.
@@ -33,7 +33,7 @@ When adding or editing a skill:
 ## Commit and PR style
 
 - Keep each PR focused on one concern (don't mix a behavior change with an unrelated refactor).
-- Explain *what* changed and *why*—the diff already shows *how*.
+- Explain *what* changed and *why*. The diff already shows *how*.
 - Report only checks and comparisons you actually ran, naming the exact scope and any limitations.
 
 ## Reporting bugs
