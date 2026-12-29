@@ -6,10 +6,10 @@
 
 **Tired of default UI skills, so we wrote our own UI skills for agents.**
 
-![Skills](https://img.shields.io/badge/skills-26-ff6b35)
-![Themes](https://img.shields.io/badge/UI%20themes-7-ff9f43)
-![Targets](https://img.shields.io/badge/agents-Codex%20%26%20Claude%20Code-38bdf8)
-![Focus](https://img.shields.io/badge/focus-anti--slop%20UI-10b981)
+![Skills](https://img.shields.io/badge/skills-26-18181b?style=flat-square&labelColor=09090b)
+![Themes](https://img.shields.io/badge/UI%20themes-7-18181b?style=flat-square&labelColor=09090b)
+![Targets](https://img.shields.io/badge/agents-Codex%20%26%20Claude%20Code-18181b?style=flat-square&labelColor=09090b)
+![Focus](https://img.shields.io/badge/focus-anti--slop%20UI-18181b?style=flat-square&labelColor=09090b)
 
 [Why](#why) · [Skill Packs](#skill-packs) · [The 26 Skills](#the-26-skills) · [How Skills Work](#how-skills-work) · [Design Principles](#design-principles)
 
