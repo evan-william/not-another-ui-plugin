@@ -60,7 +60,7 @@ Start with [orchestrator](skills/orchestrator/SKILL.md), [design-system](skills/
 
 Use [game-ui](skills/game-ui/SKILL.md) for interfaces in browser games, desktop games, and game companion apps. It covers HUDs, inventories, maps, settings, and input across keyboard, controller, and touch. The [game reference guide](docs/game-references.md) explains the catalog and the visual archive layout.
 
-For a builder, start with [art-direction](skills/art-direction/SKILL.md) to give build, raid, and inspect their own hierarchy. Use the dedicated playbooks for [NPC behavior](skills/game-ai-and-perception/SKILL.md), [combat rules](skills/combat-validation/SKILL.md), and [content variety](skills/game-content-design/SKILL.md).
+Use the dedicated playbooks for [art direction](skills/art-direction/SKILL.md), [NPC behavior](skills/game-ai-and-perception/SKILL.md), [combat validation](skills/combat-validation/SKILL.md), and [content variety](skills/game-content-design/SKILL.md). Choose the playbooks that fit the game's mechanics and input model.
 
 ```sh
 python skills/game-ui/scripts/search.py inventory --theme voxel-sandbox

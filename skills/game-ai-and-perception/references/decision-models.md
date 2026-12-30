@@ -25,15 +25,15 @@ Link a strong choice to a visible or audible tell and a plausible counter. The t
 
 ## Five scenario fixtures
 
-The runnable example receives the character's allowed attack targets from the simulation. Observations and recent reports are separate inputs. It applies small explicit scores, expiry, and a stable switch margin. It does not execute actions, simulate movement, or derive sight from geometry.
+The runnable example receives allowed action targets from the simulation. Observations and recent reports are separate inputs. The fixture checks policy selection with explicit scores, expiry, and a stable switch margin. Movement and sensing belong to the host simulation.
 
 | Context | Expected decision | What the player can read |
 | --- | --- | --- |
-| Low-health knight guarding a mage | Keep the guard goal eligible and hold it over withdrawal. | A guard stance centered on the nearby mage. |
-| Low-health rogue sees reachable loot | Take the loot and leave instead of holding for combat. | A loot marker followed by a route to the exit. |
-| Mage is hit by an unseen archer | Seek cover from the damage direction without locking onto a hidden enemy. | A direction cue with a movement tell. |
-| Rogue saw a trap fire | The witnessed trigger makes checking the mechanism eligible. | A mechanism marker and an inspection tell. |
-| Knight never saw the trap fire and received no report | Keep moving without reacting to the trap. | A route marker with no warning at that tile. |
+| An escort can protect a nearby teammate | Guard the teammate while that goal remains eligible. | A guard stance centered on the nearby teammate. |
+| A courier with low health sees reachable cargo | Collect the cargo and head for the exit. | A cargo marker followed by an exit marker. |
+| A racer takes damage from outside its field of view | Move toward cover using the observed direction. | A direction cue and a change in driving line. |
+| A worker sees a route hazard | Inspect the reported hazard. | A route marker and a visible inspection cue. |
+| A teammate has no observation or report of the hazard | Continue on the current route. | The normal route marker. |
 
 ## Sources consulted
 

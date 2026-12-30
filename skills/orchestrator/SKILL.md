@@ -14,7 +14,7 @@ description: "Route a request to the smallest set of UI, implementation, and ver
    | Box-heavy layout or unclear visual hierarchy | [art-direction](../art-direction/SKILL.md) |
    | NPC goals, perception, targeting decisions, or party behavior | [game-ai-and-perception](../game-ai-and-perception/SKILL.md) |
    | Invalid game hits, collision, targeting rules, or attacks through walls | [combat-validation](../combat-validation/SKILL.md) |
-   | New units, traps, items, structures, skills, or meaningful content variety | [game-content-design](../game-content-design/SKILL.md) |
+   | New mechanics, abilities, upgrades, interactables, or roster variety | [game-content-design](../game-content-design/SKILL.md) |
    | LLM feature | [ai-llm-features](../ai-llm-features/SKILL.md) |
    | Other new screens | One relevant theme, [design-system](../design-system/SKILL.md), and [accessibility](../accessibility/SKILL.md) |
 

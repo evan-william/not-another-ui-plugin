@@ -1,6 +1,6 @@
 {
   "name": "not-another-ui-plugin",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "UI playbooks for coding agents, with searchable web and game interface references.",
   "author": {"name": "Evan William"},
   "repository": "https://github.com/evan-william/not-another-ui-plugin",

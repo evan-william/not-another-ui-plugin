@@ -1,11 +1,11 @@
-"""Trace a small fictional dungeon policy using only the actor's known facts."""
+"""Trace a sample game agent policy using only the actor's known facts."""
 
 from dataclasses import asdict, dataclass
 import json
 
 
 SWITCH_MARGIN = 10
-FACT_LIFETIMES = {"ally": 2, "loot": 4, "damage-direction": 2, "trap": 5, "enemy": 1}
+FACT_LIFETIMES = {"ally": 2, "cargo": 4, "damage-direction": 2, "hazard": 5, "enemy": 1}
 
 
 @dataclass(frozen=True)
@@ -66,27 +66,27 @@ def choose(scenario: Scenario) -> dict:
 
     for fact in facts.values():
         subject = fact.subject
-        if fact.kind == "ally" and scenario.role == "knight":
+        if fact.kind == "ally" and scenario.role == "escort":
             choices.append(
                 Choice("guard", subject, 84, "A nearby ally needs protection.",
                        "Guard stance next to the ally", "Interrupt the connection to the ally"),
             )
-        elif fact.kind == "loot" and scenario.role == "rogue":
+        elif fact.kind == "cargo" and scenario.role == "courier":
             choices.append(
-                Choice("loot-and-leave" if low_hp else "loot", subject, 78,
-                       "The rogue noticed reachable loot.",
-                       "Loot marker followed by an exit marker" if low_hp else "Loot marker",
-                       "Move the reward or block its access"),
+                Choice("collect-and-leave" if low_hp else "collect", subject, 78,
+                       "The courier observed reachable cargo.",
+                       "Cargo marker followed by an exit marker" if low_hp else "Cargo marker",
+                       "Reroute the courier or block access to the cargo"),
             )
-        elif fact.kind == "damage-direction" and scenario.role == "mage":
+        elif fact.kind == "damage-direction" and scenario.role == "driver":
             choices.append(
                 Choice("seek-cover", subject, 95, "Recent damage exposed a direction.",
                        "Direction cue and movement tell", "Remove the nearby shelter"),
             )
-        elif fact.kind == "trap" and scenario.role == "rogue":
+        elif fact.kind == "hazard" and scenario.role == "worker":
             choices.append(
-                Choice("disarm", subject, 82, "The rogue knows this mechanism can fire.",
-                       "Mechanism marker and inspection tell", "Interrupt the inspection"),
+                Choice("inspect-hazard", subject, 82, "The worker has fresh evidence of an obstruction.",
+                       "Hazard marker and inspection cue", "Clear or bypass the obstruction"),
             )
         elif fact.kind == "enemy":
             if subject in scenario.allowed_targets:
@@ -121,15 +121,15 @@ def choose(scenario: Scenario) -> dict:
 
 
 CASES = (
-    Scenario("low-health knight with mage", "knight", 25,
-             observations=(Fact("ally", "mage", 10, "sight"),)),
-    Scenario("low-health rogue with loot", "rogue", 25,
-             observations=(Fact("loot", "rune chest", 10, "sight"),)),
-    Scenario("mage takes a hit from an unseen archer", "mage", 55,
-             observations=(Fact("damage-direction", "north passage", 10, "damage cue"),)),
-    Scenario("rogue saw a trap fire", "rogue", 70,
-             observations=(Fact("trap", "chime plate", 9, "witnessed trigger"),)),
-    Scenario("knight did not see the trap fire", "knight", 70),
+    Scenario("escort protecting a teammate", "escort", 25,
+             observations=(Fact("ally", "navigator", 10, "sight"),)),
+    Scenario("low-health courier sees cargo", "courier", 25,
+             observations=(Fact("cargo", "sealed parcel", 10, "sight"),)),
+    Scenario("racer takes damage from an unseen source", "driver", 55,
+             observations=(Fact("damage-direction", "left lane", 10, "damage cue"),)),
+    Scenario("worker sees a route hazard", "worker", 70,
+             observations=(Fact("hazard", "blocked junction", 9, "observed obstruction"),)),
+    Scenario("worker receives no hazard information", "worker", 70),
 )
 
 

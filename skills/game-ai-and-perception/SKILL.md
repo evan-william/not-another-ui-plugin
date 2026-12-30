@@ -1,6 +1,6 @@
 ---
 name: game-ai-and-perception
-description: "Design readable NPC, enemy, and party behaviour: perception, memory, goals, target choice, pathfinding, and counterplay. Not for LLM features."
+description: "Design readable game agents for opponents, allies, crowds, and simulations through perception, memory, goals, and action selection."
 ---
 
 # Game AI and perception
@@ -8,7 +8,7 @@ description: "Design readable NPC, enemy, and party behaviour: perception, memor
 ## Start from the player's observation
 
 1. Reproduce one confusing decision with the map, seed, tick, actor, and expected outcome. Compare what the actor knows with what the player sees. Open the game's current logic before proposing a new architecture.
-2. Describe the actor in terms of a goal, a tell, and a counter. A defender protects a nearby ally, shows a guarding stance, and stops guarding if the ally moves out of reach. Give each role a distinct decision in a shared scenario.
+2. Describe the actor's goal, the cue players can perceive, and how a player can respond. A rival driver signals an overtake when a gap opens. A worker switches routes after receiving a closure report. Give each role a distinct decision under the same conditions.
 3. Trace observation, memory, goal, target, permitted action, execution, and feedback. Find the first stage where the observed behaviour diverges. A pathfinding fix cannot correct information the actor should never have received.
 
 ## Separate decision layers
@@ -17,8 +17,8 @@ description: "Design readable NPC, enemy, and party behaviour: perception, memor
 - Use utility scores when goals or targets compete on several dimensions. Gate ineligible candidates before scoring. Keep an eligible current choice when the lead is small. Re-evaluate immediately when its prerequisites disappear.
 - Use a behaviour tree when designers need to inspect longer, ordered, interruptible sequences. Introduce planning only when a goal routinely requires new chains of actions with explicit preconditions and effects.
 - Generate observations from declared senses. Store last-known position, source, age, and confidence with each remembered fact. Shared party memory only receives facts actors communicated. A sound or damage cue can justify investigation without revealing a target's identity.
-- Route through known reachable cells. Price known hazards and coordinate party choices with reservations that expire or release on failure. Replan when a door, route, or reservation changes. An unknown hazard can surprise an actor.
-- Use the same action validator as the combat system for final target eligibility. Revalidate when committing or resolving an action if the world can change between phases. See [combat validation](../combat-validation/SKILL.md) when sight, walls, targets, or collision are suspect.
+- Route through space the actor knows to be reachable. Price known hazards and coordinate shared lanes or slots with reservations that expire or release on failure. Replan when a route or reservation changes.
+- Use the simulation's action validator for final eligibility. Revalidate when committing or resolving an action if the world can change between phases. See [combat validation](../combat-validation/SKILL.md) for combat-specific sight, targeting, and collision checks.
 
 ## Diagnose the first bad transition
 
@@ -44,4 +44,4 @@ python examples/decision_trace.py
 python -m unittest discover -s examples -v
 ```
 
-Use the trace to compare eligible actions and the chosen pair. Validate distinct goals before tuning an entire set of weights around a single raid.
+Use the trace to compare eligible actions and the chosen pair. Test the roles across several maps, routes, or game states before tuning weights around any single encounter.

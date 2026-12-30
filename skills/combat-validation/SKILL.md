@@ -5,7 +5,7 @@ description: "Investigate and verify attacks, line of sight, targeting, projecti
 
 # Combat validation
 
-Use this skill when the simulation and the player disagree about whether an attack can hit. A visible target can still be outside the ability's reach or behind cover that stops projectiles.
+Use this skill when the simulation and the player disagree about whether an attack can hit. Choose checks that match the rules and spatial representation. On a grid, test tile and edge crossings. In free movement, test swept geometry and contact order. In a lane-based or abstract game, test the rules that connect an ability to eligible targets.
 
 ## Capture a failing case
 

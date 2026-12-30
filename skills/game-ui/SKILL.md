@@ -15,10 +15,10 @@ Record the screen, the references opened, and the concrete choice they informed.
 
 Open the [relay locker example](examples/relay-inventory.html) for a responsive inventory with keyboard navigation, locked items, and a confirmed equip action.
 
-## Builder and raid interfaces
+## Match the UI to the game loop
 
-- **Build.** Keep placement targets, cost, and undo close to the map. Group tools by verb. Add search and role filters when browsing becomes slow. Use recents for repeated work and a short hotbar for actions the player depends on.
-- **Raid.** Preserve landmarks while giving the arena more room. Show an enemy's intent before the outcome, including target or affected area when the rules expose it. Give each cue a readable shape or label.
-- **Inspect.** Keep the selected subject tied to its tile or actor. Let the explanation, current intent, and available actions outrank general stats.
+- **Time-sensitive play.** Give the playfield room and show the next actionable cue. In a racer this may be an upcoming turn or a timing delta. In tactics it may be the target or area of an announced action.
+- **Planning and editing.** Keep the affected area, outcome preview, cost, and recovery close to the action. Group large tool collections by task and add search, filters, or recents as needed.
+- **Inspection and review.** Tie the details to the selected object, unit, track, or run. Put the next useful action or comparison ahead of general stats.
 
 Use [art-direction](../art-direction/SKILL.md) when the chrome competes with the playfield. For the behavior behind a cue, use [game-ai-and-perception](../game-ai-and-perception/SKILL.md). For invalid hits, use [combat-validation](../combat-validation/SKILL.md). For the growing tool catalog's underlying roles and combinations, use [game-content-design](../game-content-design/SKILL.md).

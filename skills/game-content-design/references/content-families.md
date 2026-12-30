@@ -8,25 +8,25 @@ Start from a decision players face. Give each piece one main job and let other p
 | --- | --- | --- | --- |
 | Structure | Partition space, provide cover, redirect signals | Material silhouette and boundary preview | Can an alternate route or a particular action defeat it? |
 | Terrain | Change traversal cost, route sound, or sustain an effect | Surface texture and a path overlay | Can the player preview the affected route or cross with a different kit? |
-| Door | Control who can pass, when the route changes, or what can travel through | Open state, hinge direction, and closing cue | Can players hold it, reopen it, or take another route? |
-| Trap | Delay, separate, displace, or reveal a visitor | Armed marker, footprint, or timing cue | Does the player get time and space to react? |
-| Unit | Scout, hold, interrupt, assist, or relay information | Distinct silhouette and intent indicator | Can the player pursue a different objective while the unit holds its role? |
-| Hazard | Change which area is safe as the encounter progresses | Forecast and spreading edge | Can the player see a retreat path before the area changes? |
-| Item | Create a lure, grant access, or change an existing rule | Purposeful icon and an interaction preview | Can an opponent observe, interrupt, or bypass the effect? |
-| Adventurer skill | Detect, relocate, clear, or recover | Windup cue and beneficiary highlight | Can a blocker, cooldown window, or positional change matter? |
+| Route | Control crossing, timing, or access to a shortcut | Lane markings, approach indicator, or closing cue | Is the cost of staying on the ordinary route clear? |
+| Unit | Scout, hold, interrupt, assist, or relay information | Distinct silhouette and intent indicator | What opportunity opens while the unit commits to its role? |
+| Hazard | Temporarily change available space, information, or actions | Forecast, footprint, or timing cue | Does the player have time and space to respond? |
+| Utility | Store a state, buffer work, recover, or change an existing rule | Interaction preview and clear capacity or scope | Can people reverse it or adjust upstream choices? |
+| Rule or modifier | Change how two pieces, actions, or schedules interact | Preview of altered behavior or outcome | Is the change legible when combined with other modifiers? |
+| Ability | Detect, relocate, hand off, interrupt, or recover | Intent cue and affected target highlight | Can timing, resource cost, or positional change alter the decision? |
 
-Describe the player's sequence in plain language. For a one-way door, it could be “The hinge tells me which way I can cross. I commit to the detour now or find a route that lets me return.” If the choice is identical after replacing the door with a cheaper door, record them as variants or redesign one.
+Describe the player's sequence in plain language. A racing player might trade time for a safer recovery lane. A puzzle player might move a linked piece only after checking its destination. If changing the cost, timing, or appearance leaves the underlying choice intact, record a variant.
 
 ## Check combinations
 
 | Combination | What it should enable | Risk and check |
 | --- | --- | --- |
-| Relay bell and a timed door | A scout signals an ally and reshapes the open route | Verify the party can cancel the signal, hold a door, or take an alternate route. |
-| Redirecting pad and slowing terrain | A placement choice sends an intruder into a slower lane | Prevent self-triggering loops. Check the encounter after removing each piece. |
-| Mist vent and a route beacon | Scouts trade visibility for information about a detour | Verify the beacon provides usable information before the route is needed. |
-| Supply decoy and a protective unit | A visitor can spend time investigating or follow the original objective | Give the visitor an observable way to identify the decoy, and ensure ignoring it stays viable. |
+| Racing recovery lane and timing aid | Take a safer path and measure its timing cost | Keep the ordinary route viable. Report how the timing comparison handles leaving the course. |
+| Puzzle mirror link and reset anchor | Preview a paired move and recover from a failed setup | Verify that a reset applies to the intended piece and preserves coherent linked state. |
+| Management buffer and staggered shift | Smooth a temporary supply or staffing shortfall | Give both mechanisms a distinct purpose and check empty, full, and delayed states. |
+| Co-op handoff and shared checkpoint | Transfer an active role and regroup after separation | Keep ownership visible during cancellation or reconnect. |
 
-Keep counters available at the same progression tier as the mechanic. Test one early build, one synergistic build, and a plausible low-resource response. When a piece consistently dominates, look at the maps and available alternatives before changing cost.
+Keep responses available at the same progression tier as the mechanic. Test an early configuration, a complementary pair, and a plausible low-resource response. When one option consistently dominates, inspect which levels, resources, and alternatives were available before changing its cost.
 
 ## Use stable mechanic IDs
 
