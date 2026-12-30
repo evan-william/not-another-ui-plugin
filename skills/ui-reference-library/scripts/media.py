@@ -11,16 +11,21 @@ SKILLS = Path(__file__).resolve().parents[2]
 CONFIG = Path.home() / ".agents" / "not-another-ui-skill-media.json"
 
 
-def cache_root(kind):
+def cache_roots(kind):
     variable = f"NAUS_{kind.upper()}_CACHE"
     if os.environ.get(variable):
-        return Path(os.environ[variable]).expanduser()
+        yield Path(os.environ[variable]).expanduser()
+        return
     if CONFIG.is_file():
-        configured = json.loads(CONFIG.read_text(encoding="utf-8")).get(kind)
+        config = json.loads(CONFIG.read_text(encoding="utf-8"))
+        if config.get("supplement"):
+            yield Path(config["supplement"]).expanduser() / kind
+        configured = config.get(kind)
         if configured:
-            return Path(configured).expanduser()
+            yield Path(configured).expanduser()
+            return
     local = SKILLS.parent / ".reference-cache"
-    return local / "game" if kind == "game" else local
+    yield local / "game" if kind == "game" else local
 
 
 def find_case(kind, identifier):
@@ -61,9 +66,12 @@ def main():
     if not re.fullmatch(r"[a-z0-9-]+", args.id):
         parser.error("Reference IDs contain lowercase letters, numbers, and hyphens")
     row = find_case(args.kind, args.id)
-    root = args.cache or cache_root(args.kind)
-    files = {label: str(path.resolve()) for label, path in media_files(args.kind, root, row).items()
-             if path.is_file()}
+    roots = [args.cache] if args.cache else cache_roots(args.kind)
+    files = {}
+    for root in roots:
+        for label, path in media_files(args.kind, root, row).items():
+            if label not in files and path.is_file():
+                files[label] = str(path.resolve())
     result = {"id": row["id"], "sourceUrl": row["url"], "captured": row["observedAt"], "files": files}
     if not files:
         result["status"] = "Local media unavailable. Open the source URL."

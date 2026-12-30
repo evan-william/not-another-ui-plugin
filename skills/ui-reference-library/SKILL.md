@@ -1,15 +1,33 @@
 ---
 name: ui-reference-library
-description: Search first-party product pages for applicable layout, navigation, type, and interaction patterns before designing or reviewing a UI.
+description: Search product captures and compare desktop, mobile, and scroll evidence when designing or reviewing websites, apps, and software workflows.
 ---
 
 # UI reference library
 
-1. Name the user task to study, such as comparing plans or choosing a variant. From this skill directory, run `python scripts/search.py pricing google` and scan the small result set.
-2. Compare two or more relevant pages when available. For each selected web reference, run `python scripts/media.py web <id>` and open the relevant desktop or mobile image. Use the scroll clip or live page when the timing, continuity, or behavior matters. Note one design choice the evidence supports and cite the source and observation date.
-3. For each pattern you adopt, say which problem it solves here. Preserve the product's own identity, content, and interaction conventions where they already work.
-4. Verify the pattern on the real route at narrow and wide widths. Check long labels, absent media, and reduced motion when they affect the experience.
+Start with a decision the user has to make. “Which orders can I refund together?” suggests comparing rows, seeing exceptions and checking the affected count. Searching for “modern dashboard” misses all three.
 
-The screenshots show the opening viewport. Measurements describe the page as loaded. Use the scroll clip or the live site to check interaction and content farther down.
+## Find evidence
 
-For a game or game companion app, use the [game UI skill](../game-ui/SKILL.md) to search game screens. Resolve one with `python scripts/media.py game <id>`.
+1. Inspect the current route and nearby screens. Identify the object, the action, and what must stay visible while the user acts. Search from this skill directory. Try a neighboring task if the exact product is missing.
+
+   ```sh
+   python scripts/search.py pricing google
+   python scripts/search.py support
+   python scripts/media.py web workspace-google-com-pricing-html
+   ```
+
+2. Open two relevant examples when available. Pick one with similar constraints and one that solves the task differently. Use `python scripts/media.py web <id>` for each. Compare desktop and mobile stills for reflow. Inspect the scroll clip or its frames for continuity. When the cache is missing, open the returned source URL and use the live observation date. Say when access fails.
+3. Separate observation from inference. Check whether locale, selected plan, signed-in state or consent overlays differ. A promotional image can suggest pane proportions. Verify keyboard behavior, permissions, loading and recovery in working software. A scroll recording cannot establish how a menu opens.
+
+## Apply one useful difference
+
+- For product pages, pricing, directories, editorial sites and support, choose a comparison in [Capture studies](references/capture-studies.md). Each study names the IDs to inspect and a way the pattern can fail.
+- For an inbox, data tool, editor, mobile task, chat, settings, onboarding or other app workflow, use the matching section of [Software workflows](references/software-workflows.md). Use the product's working conventions for interaction details.
+- For a game or companion app, search the [game UI catalog](../game-ui/SKILL.md) and run `python scripts/media.py game <id>`.
+
+Use the product's own typography, controls and assets. Before introducing panels, try the screen with just content, alignment and spacing. Keep a boundary when removing it makes ownership, selection or an independent scroll area ambiguous.
+
+Exercise the real route at wide and narrow widths, then at the width where content first collides. Try a failure and recovery. Include a short note with the source URL, observation date, what changed because of it, and what you verified. Keep private paths and cached media out of public deliverables.
+
+For a broader comparison, run `python scripts/search.py pricing --compare --limit 4` here. This returns one result per brand. Drop `--compare` to follow neighboring screens from the same source. Search by a full ID to reopen a cited example.

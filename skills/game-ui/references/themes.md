@@ -22,3 +22,8 @@ Choose the theme from the world and the pace of play. The same inventory workflo
 | Party and social | Use stable player slots, clear readiness states, and short confirmation flows. | Joining, disconnecting, reassignment, and confirming can be understood from a shared display. |
 | Rhythm | Align events to a consistent timeline. Keep score explanations and latency controls outside the critical play area. | Input timing, calibration, misses, and accessibility cues are represented predictably. |
 | Accessible casual and touch-first | Use direct actions, persistent hints, and input surfaces that stay clear of thumbs and device cutouts. | Test orientation, dynamic text, touch cancellation, and interrupted sessions. |
+| Fighting | Mirror life and resource cues around the clock. Give each side a second identifier beyond color. | Switch sides, remap inputs and play at a distance. A spectator can still follow ownership. |
+| Co-op | Attach local cues to each participant and reserve a shared anchor for team state. | Two players request the same item, one drops out, then rejoins with a different device. |
+| Survival | Tie urgent warnings to a remedy. Let routine meters recede during navigation. | Distinguish exposure, injury and low supplies with sound muted. |
+| Illustrated | Derive the cursor, selection outline and reveal from one family of marks. Keep body text on a predictable plane. | Change the background palette and double the label length without losing the selected object. |
+| Narrative | Keep speaker identity and the cost of a decision readable alongside the performance. | Pause during a timed choice, adjust subtitle size, then resume without losing context. |

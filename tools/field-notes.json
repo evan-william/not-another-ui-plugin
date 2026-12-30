@@ -40,6 +40,24 @@
     "developers-google-com-learn": "The desktop row holds three learning cards beneath one featured item. A narrow viewport stacks the cards with their artwork intact. Keep the title and illustration attached when a card list reflows.",
     "meta-com-quest-compare": "Product pictures, release names, summaries, and actions line up in repeatable rows. The narrow view shows fewer models side by side. Keep the same attributes aligned so a shopper can compare without remembering the previous screen.",
     "aws-amazon-com-api-gateway": "The opening area presents the product, a single main action, and a quick route to its explanation. Separating orientation from the longer explanation lets returning visitors act without reading the whole overview.",
-    "spotify-com-us-student": "Desktop places the artwork beside the eligibility pitch. Mobile keeps the title and primary action together. For a targeted plan, keep the eligibility qualifier next to the action across sizes."
+    "spotify-com-us-student": "Desktop places the artwork beside the eligibility pitch. Mobile keeps the title and primary action together. For a targeted plan, keep the eligibility qualifier next to the action across sizes.",
+    "code-visualstudio-com-download": "Three platform columns share a baseline on desktop. The phone presents one platform at a time down the page. Keep architecture and file format next to each download.",
+    "code-visualstudio-com-docs-terminal-basics": "Navigation rails flank the article at desktop width. The phone keeps the article readable in a single column. Test long command lines and a return to the same heading.",
+    "learn-microsoft-com-en-us-docs": "Search comes before the product directory. A visitor who knows the topic can skip the taxonomy.",
+    "www-atlassian-com-software-jira-pricing": "On desktop the highlighted column follows the plan into the feature comparison. On mobile the plan selection takes far more vertical space. Retain plan identity when scrolling.",
+    "slack-com-pricing": "A compact header above the comparison rows repeats plan identity farther down the page. Check the alignment after adding a long translated plan name.",
+    "github-com-pricing": "The desktop gives three plans aligned prices and actions. The narrow capture starts with a single plan. Check whether a visitor can find the other choices without losing the billing period.",
+    "www-notion-com-help": "Search and popular help topics share the opening view. Compact groups farther down lead into the documentation. Keep the current query when a visitor opens a result and comes back.",
+    "www-notion-com-integrations": "A small featured row gives way to a vertical directory of names and icons. The repeated items share one surface.",
+    "www-notion-com-calendar": "A product preview follows the headline and becomes the main subject after scrolling. The calendar grid inside the preview is too small to use as a source for exact type sizes.",
+    "slack-com-huddles": "The opening text sits beside an illustrated meeting example. Mobile stacks the invitation above the example. Treat this as a product tour, not a working call.",
+    "www-atlassian-com-software-jira-service-management": "An email entry point and the service description share a row on desktop. Mobile stacks them. The later help center illustration provides context for the request.",
+    "www-dropbox-com-plans": "Plan names, storage limits and primary actions align across the desktop view. Recheck the link between a limit and its plan after stacking.",
+    "docs-stripe-com-api": "The reference separates navigation, explanation and code into adjacent regions. On narrow screens, check that a code example stays near its explanation and scrolls independently.",
+    "stripe-com-billing": "A broad band of color occupies the lower hero. The next section switches to smaller interface examples. Keep the offer readable without depending on the artwork.",
+    "stripe-com-pricing": "Long rows group related costs under a shared heading. Use the narrow view to check if a fee still has an obvious unit.",
+    "developer-android-com-design-ui-mobile": "The desktop headline sits beside a collage of screens. At phone width the heading moves above the artwork. Verify the main action remains available when a consent notice appears.",
+    "www-dropbox-com-transfer": "The file target shares the central plane with a short explanation. A single bounded destination can clarify where to drop something without framing every surrounding label.",
+    "www-notion-com-pricing": "The initial comparison switches to a much denser table as the page continues. Test the same column order and labels across the transition."
   }
 }

@@ -1,6 +1,8 @@
 # Reference library
 
-Use this library to answer a design question such as where a comparison belongs or how much context to keep beside a purchase action. The capture program is scoped to first-party pages from the FAANG companies and Spotify.
+Use this library to answer a design question such as where a comparison belongs or how much context to keep beside a purchase action. The capture program accepts first-party URLs on the domains listed in [capture.mjs](../tools/capture.mjs). A product tour can show hierarchy and responsive layout. Check authenticated workflows on the real product before making claims about editing, permissions or recovery.
+
+Read the [capture studies](../skills/ui-reference-library/references/capture-studies.md) for examples of decisions grounded in images. For an editor, queue, document or other working surface, start with [software workflows](../skills/ui-reference-library/references/software-workflows.md).
 
 ```sh
 python skills/ui-reference-library/scripts/search.py pricing google

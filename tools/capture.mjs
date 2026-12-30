@@ -15,8 +15,15 @@ const cache = resolve(process.argv[3] || '.reference-cache')
 const desktop = { width: 1440, height: 900 }
 const mobile = { width: 390, height: 844 }
 const brandDomains = {
+  Stripe: ['stripe.com'],
+  Dropbox: ['dropbox.com'],
+  Slack: ['slack.com'],
+  Notion: ['notion.com'],
+  GitHub: ['github.com'],
+  Atlassian: ['atlassian.com'],
+  Microsoft: ['code.visualstudio.com', 'microsoft.com'],
   Apple: ['apple.com'],
-  Google: ['google.com', 'about.google', 'design.google'],
+  Google: ['developer.android.com', 'google.com', 'about.google', 'design.google'],
   Meta: ['meta.com', 'about.fb.com'],
   Amazon: ['amazon.com', 'aboutamazon.com'],
   Netflix: ['netflix.com'],
@@ -119,6 +126,9 @@ async function open(browser, entry, viewport, recordVideo) {
   try {
     const response = await page.goto(entry.url, { waitUntil: 'domcontentloaded', timeout: 18000 })
     if (!response?.ok() || !isBrandUrl(page.url(), entry.brand)) throw new Error('Page unavailable')
+    const destination = new URL(page.url())
+    if (/^\/(login|signin)(\/|$)/i.test(destination.pathname) &&
+        destination.pathname !== new URL(entry.url).pathname) throw new Error('Redirected to sign-in')
     await page.locator('body').waitFor({ state: 'visible', timeout: 4000 })
     await page.evaluate(() => Promise.race([
       document.fonts.ready,

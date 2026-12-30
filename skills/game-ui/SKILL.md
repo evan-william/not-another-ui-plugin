@@ -1,17 +1,34 @@
 ---
 name: game-ui
-description: "Design and implement game interfaces on web, desktop, handheld, and mobile. Use for HUDs, maps, inventory, crafting, menus, and game companion apps."
+description: "Design, implement, or review game interfaces on web, desktop, console, handheld, and mobile. Use for HUDs, maps, build tools, inventory, dialogue, menus, lobbies, and companion apps."
 ---
 
 # Game UI
 
-1. Pick the screen and the decision the player needs to make. Identify whether the world keeps running, who owns input focus, and which information needs to stay visible. Use the [screen patterns](references/screen-patterns.md) for the selected surface.
-2. Pick an art direction from the [theme guide](references/themes.md). Combine it with the screen's interaction model. Keep typography, icons, copy, composition, and game assets original.
-3. Search the reference catalog with `python scripts/search.py hud --theme cinematic --limit 4` from this skill directory. Open two relevant images before choosing a layout. If local media is configured, use the commands returned by the search. For motion work, inspect a clip or frame evidence when available. Gallery clips demonstrate browsing references rather than an in-game transition.
-4. Separate gameplay, menu, modal, and text-entry input contexts. Restore focus after closing nested screens. Use a visible selection cue across keyboard, controller, pointer, and touch where supported.
-5. Verify one complete player task and its recovery path on the real surface. Include the intended viewport, longest label, reduced motion when relevant, and two input methods when the game supports them.
+Start in a playable scene. Name the decision, the time available to make it, what the player must see, and what keeps running behind the UI. Inspect the project's existing art, type scale, control bindings, and accessibility settings.
 
-Record the screen, the references opened, and the concrete choice they informed. A store page can establish art direction. A HUD, inventory, or menu screenshot is stronger evidence for in-game layout.
+## Choose evidence before drawing
+
+Search by screen first. Add a theme only if the first results miss the intended pace or medium. Run these commands from this skill directory, substituting a returned ID for the example.
+
+```sh
+python scripts/search.py inventory --limit 4
+python scripts/search.py hud --theme cinematic --limit 4
+python ../ui-reference-library/scripts/media.py game stardew-valley-inventory
+```
+
+Open two relevant stills when available. Match one to the player's decision and use another to challenge a layout assumption. If local files are missing, open the source URL. For motion, inspect available clips or frames and check what they actually show. Gallery scrolls reveal how references are presented. Only gameplay footage or a running build can establish in-game timing.
+
+## Open the guide that fits the decision
+
+| Decision | Guide |
+| --- | --- |
+| What stays visible, what can wait, and what can go wrong? | [Screen patterns](references/screen-patterns.md) |
+| Where should attention land? Which borders, slots, and icons earn space? | [Six comparisons from twelve screens](references/composition.md) |
+| How should the world's art and pace shape this surface? | [Theme guide](references/themes.md) |
+| What happens on interrupted actions, device changes, or reduced motion? | [Input and motion tests](references/interaction-tests.md) |
+
+Keep assets and compositions original. Carry over a relationship you can explain, such as anchoring a warning beside its cause. Fit it to the project's existing visual language.
 
 Open the [relay locker example](examples/relay-inventory.html) for a responsive inventory with keyboard navigation, locked items, and a confirmed equip action.
 
@@ -22,3 +39,7 @@ Open the [relay locker example](examples/relay-inventory.html) for a responsive 
 - **Inspection and review.** Tie the details to the selected object, unit, track, or run. Put the next useful action or comparison ahead of general stats.
 
 Use [art-direction](../art-direction/SKILL.md) when the chrome competes with the playfield. For the behavior behind a cue, use [game-ai-and-perception](../game-ai-and-perception/SKILL.md). For invalid hits, use [combat-validation](../combat-validation/SKILL.md). For the growing tool catalog's underlying roles and combinations, use [game-content-design](../game-content-design/SKILL.md).
+
+Verify a complete task and a recovery path on the real surface. Record viewport, input, source IDs or URLs, the specific observation that changed the implementation, and what remains untested. Keep project captures with the project.
+
+For a broader comparison, run `python scripts/search.py inventory --compare --limit 4` here. This returns one result per game. Drop `--compare` to follow neighboring screens from the same source. Search by a full ID to reopen a cited example.

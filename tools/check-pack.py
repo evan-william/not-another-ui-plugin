@@ -14,7 +14,7 @@ for path in skills:
     assert text.startswith(f"---\nname: {path.parent.name}\ndescription: "), path
     assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.parent.name), path
     assert "\n---\n" in text[4:] and len(text.splitlines()) >= 8, path
-for path in [*skills, *ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md")]:
+for path in [*ROOT.glob("skills/**/*.md"), *ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md")]:
     for link in re.findall(r"\]\((<[^>]+>|[^\s)]+)\)", path.read_text(encoding="utf-8")):
         parsed = urlsplit(link.strip("<>"))
         if not parsed.scheme and parsed.path:
@@ -22,7 +22,9 @@ for path in [*skills, *ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md")]:
 catalog = ROOT / "skills/ui-reference-library/references/catalog.jsonl"
 rows = [json.loads(line) for line in catalog.read_text(encoding="utf-8").splitlines()]
 assert rows and len(rows) == len({row["id"] for row in rows})
+assert len(rows) == len({row["url"].rstrip("/") for row in rows})
 for row in rows:
+    assert re.fullmatch(r"[a-z0-9-]+", row["id"]), row["id"]
     assert urlsplit(row["url"]).scheme == "https", row["id"]
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["observedAt"]), row["id"]
     assert set(row["metrics"]) == {"desktop", "mobile"}, row["id"]
@@ -33,6 +35,15 @@ for row in game_rows:
     assert re.fullmatch(r"[a-z0-9-]+", row["id"]), row
     assert re.fullmatch(r"[a-z0-9-]+", row["gameId"]), row
     assert urlsplit(row["url"]).scheme == "https" and row["tags"] and row["themes"], row["id"]
+# Only interpret inline slugs in the two reference studies as capture IDs.
+for skill, guide_name, entries in (
+    ("game-ui", "composition.md", game_rows),
+    ("ui-reference-library", "capture-studies.md", rows),
+):
+    ids = {entry["id"] for entry in entries}
+    guide = ROOT / "skills" / skill / "references" / guide_name
+    for token in re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+){2,})`", guide.read_text(encoding="utf-8")):
+        assert token in ids, (guide, token)
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for asset in re.findall(r'\b(?:src|srcset)="(assets/icons/[^"]+)"', readme):
     assert (ROOT / asset).is_file(), asset

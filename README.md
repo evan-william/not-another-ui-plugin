@@ -74,10 +74,13 @@ The agent should be able to show the route, cite the references it used, and wal
 
 ## Reference library
 
-The [reference catalog](skills/ui-reference-library/references/catalog.jsonl) covers 226 pages. The [library guide](docs/reference-library.md) explains how to search the catalog and capture desktop screenshots, mobile screenshots, and silent scroll clips.
+Try comparing [how three pricing pages keep labels aligned](skills/ui-reference-library/references/capture-studies.md) or [when a map needs connecting lines](skills/game-ui/references/composition.md). For working software, the [workflow guide](skills/ui-reference-library/references/software-workflows.md) covers queues, editors, permissions and recovery.
+
+The [reference catalog](skills/ui-reference-library/references/catalog.jsonl) covers 289 pages. The [game catalog](skills/game-ui/references/catalog.jsonl) includes 738 screens from 123 games. The [library guide](docs/reference-library.md) explains how to search the catalog and capture desktop screenshots, mobile screenshots, and silent scroll clips.
 
 ```sh
-python skills/ui-reference-library/scripts/search.py pricing google
+python skills/ui-reference-library/scripts/search.py pricing --compare
+python skills/game-ui/scripts/search.py map --compare
 ```
 
 ## Contributing
