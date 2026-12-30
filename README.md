@@ -54,11 +54,13 @@ Start a new Codex session to load the skills. To update, run `codex plugin marke
 
 Copy the skill folders you want into your agent's skills directory and start a new session. For Codex, use `~/.agents/skills/` or put the folders under `.agents/skills/` in a single project. Copy the whole folder so any scripts and references come with it.
 
-Start with [orchestrator](skills/orchestrator/SKILL.md), [design-system](skills/design-system/SKILL.md), and [ui-reference-library](skills/ui-reference-library/SKILL.md). The [skill index](docs/skills.md) lists all 27 playbooks.
+Start with [orchestrator](skills/orchestrator/SKILL.md), [design-system](skills/design-system/SKILL.md), and [ui-reference-library](skills/ui-reference-library/SKILL.md). The [skill index](docs/skills.md) lists all 31 playbooks.
 
 ## Game UI
 
 Use [game-ui](skills/game-ui/SKILL.md) for interfaces in browser games, desktop games, and game companion apps. It covers HUDs, inventories, maps, settings, and input across keyboard, controller, and touch. The [game reference guide](docs/game-references.md) explains the catalog and the visual archive layout.
+
+For a builder, start with [art-direction](skills/art-direction/SKILL.md) to give build, raid, and inspect their own hierarchy. Use the dedicated playbooks for [NPC behavior](skills/game-ai-and-perception/SKILL.md), [combat rules](skills/combat-validation/SKILL.md), and [content variety](skills/game-content-design/SKILL.md).
 
 ```sh
 python skills/game-ui/scripts/search.py inventory --theme voxel-sandbox

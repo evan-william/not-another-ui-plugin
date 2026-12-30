@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-assert len(skills) == 27, f"Expected 27 skills, found {len(skills)}"
+assert len(skills) == 31, f"Expected 31 skills, found {len(skills)}"
 for path in skills:
     text = path.read_text(encoding="utf-8")
     assert text.startswith(f"---\nname: {path.parent.name}\ndescription: "), path

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-mode="build">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cinder Relay</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ground: #121615;
+      --ink: #f0e8d5;
+      --quiet: #bcb9a6;
+      --gold: #f2cd91;
+      --focus: #a3ece0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 25% 12%, #24261e, var(--ground) 57%); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 93rem; margin: auto; padding: clamp(1.25rem,4vw,4rem); }
+    h1, h2, p { margin: 0; }
+    h1 { font: 500 clamp(3rem, 6vw, 5.5rem)/.96 Georgia, serif; letter-spacing: -.055em; }
+    h2 { font: 500 clamp(1.8rem,3vw,2.65rem)/1.06 Georgia, serif; letter-spacing: -.035em; }
+    button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; touch-action: manipulation; }
+    button:hover { color: var(--gold); }
+    button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .shell { display: flex; align-items: end; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; }
+    .eyebrow, .caption, dt { text-transform: uppercase; letter-spacing: .115em; font-size: .72rem; font-weight: 700; color: var(--quiet); }
+    .eyebrow { margin-bottom: .55rem; }
+    .modes { display: flex; align-items: center; gap: clamp(.65rem,3vw,2rem); }
+    .modes button { display: grid; gap: .3rem; justify-items: center; padding: .1rem .35rem .55rem; min-height: 2.75rem; min-width: 3.25rem; color: var(--quiet); }
+    .modes button::after { content: ""; width: .32rem; height: .32rem; background: transparent; transform: rotate(45deg); }
+    .modes [aria-pressed="true"] { color: var(--ink); }
+    .modes [aria-pressed="true"]::after { background: var(--gold); }
+    .layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(12.8rem, .27fr); gap: clamp(1rem,3vw,2.5rem); margin-block: 2rem 1.35rem; align-items: start; }
+    .map { margin: 0; }
+    .map svg { display: block; width: 100%; height: auto; background: #171e1c; }
+    .map figcaption { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-block: .55rem; color: var(--quiet); font-size: .82rem; }
+    .route-toggle { min-height: 2.75rem; padding-inline: .45rem; white-space: nowrap; }
+    .route-toggle[aria-pressed="true"] { color: var(--gold); }
+    aside { min-width: 0; padding-top: .15rem; }
+    .body { margin-top: .65rem; color: var(--quiet); max-width: 35ch; }
+    .number { color: var(--gold); font-size: 1.35rem; font-variant-numeric: tabular-nums; margin-top: .55rem; }
+    .event { margin-top: 1.1rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .85rem 1.8rem; }
+    .group { display: flex; flex-direction: column; align-items: start; gap: .35rem; }
+    .tools { display: flex; flex-wrap: wrap; gap: .2rem .65rem; }
+    .tools button { display: grid; gap: .25rem; justify-items: center; padding: .3rem .55rem; min-height: 2.75rem; }
+    .tools [aria-pressed="true"] { color: var(--gold); background: #302b1f; }
+    .tools svg { width: 1.7rem; height: 1.7rem; color: inherit; }
+    .tools svg, .crest { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+    .crest { display: block; width: 6.3rem; height: 6.3rem; color: var(--gold); margin-block: 1rem; }
+    .cue-list { padding: 0; list-style: none; margin: 1rem 0 0; }
+    .cue-list li { display: grid; gap: .12rem; margin-bottom: .85rem; }
+    .cue-list span { color: var(--quiet); }
+    dl { margin: 1.2rem 0 0; }
+    dd { margin: 0 0 .75rem; }
+    .pause { display: inline-block; padding: .55rem .8rem; background: var(--gold); color: #20180e; margin-top: .65rem; font-weight: 650; }
+    .pause:hover { color: #20180e; background: #f9dfb2; }
+    .placement-grid, .raid-cue, .inspect-mark { display: none; }
+    [data-mode="build"] .placement-grid, [data-mode="raid"] .raid-cue, [data-mode="inspect"] .inspect-mark { display: block; }
+    [data-mode="raid"] .layout { grid-template-columns: minmax(0,1fr) minmax(11rem,.2fr); }
+    [data-mode="inspect"] .layout { grid-template-columns: minmax(0,1fr) minmax(15rem,.41fr); }
+    .route[hidden] { display: none; }
+    @media (max-width: 48rem) {
+      .layout, [data-mode] .layout { grid-template-columns: minmax(0,1fr); }
+      .layout { margin-top: 1.35rem; }
+      .crest { width: 4.3rem; height: 4.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="shell">
+      <div>
+        <p class="eyebrow">Lower gallery / 02</p>
+        <h1>Cinder Relay</h1>
+      </div>
+      <nav class="modes" aria-label="Dungeon mode">
+        <button data-mode-button="build" aria-pressed="true">Build</button>
+        <button data-mode-button="raid" aria-pressed="false">Raid</button>
+        <button data-mode-button="inspect" aria-pressed="false">Inspect</button>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <figure class="map">
+        <svg viewBox="0 0 800 445" role="img" aria-labelledby="map-title map-description">
+          <title id="map-title">Cinder Relay dungeon map</title>
+          <desc id="map-description">A western entry branches into an upper chamber, an eastern relay, and a southern gallery. The marked route crosses the center bridge.</desc>
+          <defs>
+            <radialGradient id="shadow"><stop stop-color="#2b3830"/><stop offset="1" stop-color="#121a18"/></radialGradient>
+            <radialGradient id="torch"><stop stop-color="#f6cb83" stop-opacity=".75"/><stop offset=".4" stop-color="#da934a" stop-opacity=".25"/><stop offset="1" stop-color="#da934a" stop-opacity="0"/></radialGradient>
+            <pattern id="floor" width="40" height="28" patternUnits="userSpaceOnUse">
+              <path d="M0 0h40v28H0z" fill="#514c3a"/><path d="M0 1h40M0 15h40M20 1v13M6 15v13" stroke="#645e47"/><path d="M3 5h10m14 14h9" stroke="#817557" opacity=".35"/>
+            </pattern>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#e1c588" stroke-opacity=".24"/>
+            </pattern>
+            <path id="rooms" d="M80 180h128v40h112v-53h-42V67h167v31h38v69h-52v53h121v-30h54v-42h114v157H554v-43H431v58h75v56H283v-56h39v-58H208v60H80z"/>
+            <clipPath id="rooms-clip"><use href="#rooms"/></clipPath>
+          </defs>
+          <path d="M0 0h800v445H0z" fill="url(#shadow)"/>
+          <path d="M0 112 73 53 185 47 255 15m545 111-65-48-125-2-64-44M0 354l55 50 181 6m564-73-47 61-171 16" stroke="#526356" stroke-width="23" opacity=".13" fill="none"/>
+          <use href="#rooms" transform="translate(0 10)" fill="#0c100e" stroke="#0c100e" stroke-width="31" stroke-linejoin="round" opacity=".78"/>
+          <use href="#rooms" fill="url(#floor)" stroke="#30392f" stroke-width="23" stroke-linejoin="round"/>
+          <use href="#rooms" fill="none" stroke="#69725a" stroke-width="7" stroke-dasharray="19 3" stroke-linejoin="round"/>
+          <g clip-path="url(#rooms-clip)">
+            <path class="placement-grid" d="M0 0h800v445H0z" fill="url(#grid)"/>
+            <circle cx="115" cy="212" r="84" fill="url(#torch)"/>
+            <circle cx="321" cy="90" r="90" fill="url(#torch)"/>
+            <circle cx="640" cy="243" r="106" fill="url(#torch)"/>
+            <circle cx="368" cy="337" r="79" fill="url(#torch)"/>
+          </g>
+          <g fill="#ffd893"><circle cx="115" cy="212" r="4"/><circle cx="321" cy="90" r="4"/><circle cx="640" cy="243" r="4"/><circle cx="368" cy="337" r="4"/></g>
+          <path id="route" class="route" d="M119 262h66l35-21h324l70-9h48" fill="none" stroke="#e6c584" stroke-width="2.5" stroke-dasharray="4 7" stroke-linecap="round"/>
+          <path d="m663 210 18 22-18 22-18-22z" fill="#c8ac77" stroke="#f6d898" stroke-width="2"/>
+          <path class="raid-cue" d="m351 231 18 9-18 9m37-18 18 9-18 9m39-18 18 9-18 9" fill="none" stroke="#f4ce8f" stroke-width="3"/>
+          <circle class="inspect-mark" cx="663" cy="232" r="32" fill="none" stroke="#a3ece0" stroke-width="2.5"/>
+          <g fill="#eee3ca" font-family="system-ui,sans-serif" font-size="12" letter-spacing="1.4">
+            <text x="100" y="292">ENTRY</text><text x="343" y="128">UPPER WELL</text><text x="624" y="281">RELAY</text>
+          </g>
+        </svg>
+        <figcaption>
+          <span id="map-caption">Entry to relay · Placement grid</span>
+          <button class="route-toggle" id="route-toggle" aria-pressed="true">Route shown</button>
+        </figcaption>
+      </figure>
+
+      <aside>
+        <section id="build" aria-labelledby="tool-title">
+          <p class="eyebrow">Placement</p>
+          <h2 id="tool-title">Gate</h2>
+          <p id="tool-cost" class="number">24 embers</p>
+          <p id="tool-detail" class="body">Closes the passage until a keeper opens it. Leave a second route for the patrol.</p>
+        </section>
+        <section id="raid" aria-labelledby="raid-title" hidden>
+          <p class="eyebrow">Raid in progress</p>
+          <h2 id="raid-title">Hold the relay</h2>
+          <ul class="cue-list">
+            <li><strong>Vey</strong><span>Holding the crossing</span></li>
+            <li><strong>Orrin</strong><span>Searching the upper well</span></li>
+            <li><strong>Mael</strong><span>Moving toward the relay</span></li>
+          </ul>
+          <p class="body event">The western gate has opened.</p>
+          <button class="pause" id="pause" aria-pressed="false">Pause raid</button>
+        </section>
+        <section id="inspect" aria-labelledby="inspect-title" hidden>
+          <p class="eyebrow">Field ledger</p>
+          <svg class="crest" aria-hidden="true" viewBox="0 0 80 80"><path d="m40 5 23 24-23 43-23-43zM40 15v43M26 31h28M13 57l11 13m43-13L56 70M5 37h8m54 0h8"/></svg>
+          <h2 id="inspect-title">Relay stone</h2>
+          <p class="body">The raid ends if the relay falls. Keep defenders near the crossing.</p>
+          <dl><dt>Role</dt><dd>Objective</dd><dt>Threat</dt><dd>Exposed to the east passage</dd></dl>
+        </section>
+      </aside>
+    </div>
+
+    <section class="toolbar" id="toolbar" aria-label="Build tools">
+      <div class="group"><p class="caption">Shape</p><div class="tools">
+        <button data-tool="Gate" data-cost="24 embers" data-detail="Closes the passage until a keeper opens it. Leave a second route for the patrol." aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V9a8 8 0 0 1 16 0v12M8 20V9m4 11V6m4 14V9M5 13h14"/></svg>Gate</button>
+        <button data-tool="Span" data-cost="36 embers" data-detail="Crosses one narrow chasm. Defenders and raiders can both use it." aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17h20M4 17v-5m16 5v-5M4 12a8 8 0 0 1 16 0M8 17V9m8 8V9"/></svg>Span</button>
+      </div></div>
+      <div class="group"><p class="caption">Defend</p><div class="tools">
+        <button data-tool="Ward" data-cost="48 embers" data-detail="Slows the first raider to cross the marked tile. The ward fades after triggering." aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-5 8-8 10-3-2-8-5-8-10V6zM9 13l2 2 4-5"/></svg>Ward</button>
+      </div></div>
+      <div class="group"><p class="caption">Lure</p><div class="tools">
+        <button data-tool="Decoy" data-cost="18 embers" data-detail="Draws attention from the relay while it remains visible." aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21h14M12 15v6m-6-9 6-9 6 9-6 5zM3 6l2 2m16-2-2 2"/></svg>Decoy</button>
+      </div></div>
+      <div class="group"><p class="caption">Clear</p><div class="tools">
+        <button data-tool="Erase" data-cost="No cost" data-detail="Remove a placed object. Opening a passage can change the raid route." aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 14 9-9a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-7 7H9zM7 10l9 9m-3 1h8"/></svg>Erase</button>
+      </div></div>
+    </section>
+  </main>
+  <script>
+    const modeButtons = Array.from(document.querySelectorAll('[data-mode-button]'))
+    const toolbar = document.querySelector('#toolbar')
+    const captions = {build: 'Entry to relay · Placement grid', raid: 'Entry to relay · Active raid', inspect: 'Entry to relay · Relay selected'}
+    const caption = document.querySelector('#map-caption')
+    const pause = document.querySelector('#pause')
+    function updateCaption(mode) {
+      const paused = mode === 'raid' && pause.getAttribute('aria-pressed') === 'true'
+      caption.textContent = paused ? 'Entry to relay · Raid paused' : captions[mode]
+    }
+    for (const button of modeButtons) {
+      button.addEventListener('click', () => {
+        const mode = button.dataset.modeButton
+        document.documentElement.dataset.mode = mode
+        for (const candidate of modeButtons) {
+          const active = candidate === button
+          candidate.setAttribute('aria-pressed', String(active))
+          document.getElementById(candidate.dataset.modeButton).hidden = !active
+        }
+        toolbar.hidden = mode !== 'build'
+        updateCaption(mode)
+      })
+    }
+    const tools = Array.from(document.querySelectorAll('[data-tool]'))
+    for (const tool of tools) {
+      tool.addEventListener('click', () => {
+        tools.forEach(button => button.setAttribute('aria-pressed', String(button === tool)))
+        document.querySelector('#tool-title').textContent = tool.dataset.tool
+        document.querySelector('#tool-cost').textContent = tool.dataset.cost
+        document.querySelector('#tool-detail').textContent = tool.dataset.detail
+      })
+    }
+    const routeToggle = document.querySelector('#route-toggle')
+    routeToggle.addEventListener('click', () => {
+      const visible = routeToggle.getAttribute('aria-pressed') !== 'true'
+      routeToggle.setAttribute('aria-pressed', String(visible))
+      routeToggle.textContent = visible ? 'Route shown' : 'Show route'
+      document.querySelector('#route').toggleAttribute('hidden', !visible)
+    })
+    pause.addEventListener('click', () => {
+      const paused = pause.getAttribute('aria-pressed') !== 'true'
+      pause.setAttribute('aria-pressed', String(paused))
+      pause.textContent = paused ? 'Resume raid' : 'Pause raid'
+      updateCaption('raid')
+    })
+  </script>
+</body>
+</html>

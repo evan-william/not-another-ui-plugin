@@ -6,6 +6,10 @@ Start with the closest playbook. Open the others as the work calls for them.
 | --- | --- |
 | [ui-reference-library](../skills/ui-reference-library/SKILL.md) | Find examples for a concrete design question. |
 | [game-ui](../skills/game-ui/SKILL.md) | Design game HUDs, menus, maps, inventories, and companion apps across input methods. |
+| [art-direction](../skills/art-direction/SKILL.md) | Shape an interface's visual hierarchy and simplify repetitive containers. |
+| [combat-validation](../skills/combat-validation/SKILL.md) | Reproduce invalid game attacks, targeting, and collision. |
+| [game-ai-and-perception](../skills/game-ai-and-perception/SKILL.md) | Design readable NPC perception, goals, and party decisions. |
+| [game-content-design](../skills/game-content-design/SKILL.md) | Create distinct units, traps, structures, items, and abilities. |
 | [orchestrator](../skills/orchestrator/SKILL.md) | Route a request to the smallest set of UI, implementation, and verification skills. |
 | [design-system](../skills/design-system/SKILL.md) | Turn an existing interface or visual brief into a consistent token and component system. |
 | [theme-creative](../skills/theme-creative/SKILL.md) | Design expressive editorial or studio sites with strong type, art direction, and composition. |
