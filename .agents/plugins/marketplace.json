@@ -1,0 +1,12 @@
+{
+  "name": "evan-ui",
+  "interface": {"displayName": "Evan's UI skills"},
+  "plugins": [
+    {
+      "name": "not-another-ui-plugin",
+      "source": {"source": "local", "path": "./"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Developer Tools"
+    }
+  ]
+}

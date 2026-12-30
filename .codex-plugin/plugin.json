@@ -1,0 +1,18 @@
+{
+  "name": "not-another-ui-plugin",
+  "version": "1.0.0",
+  "description": "UI playbooks for coding agents, with searchable web and game interface references.",
+  "author": {"name": "Evan William"},
+  "repository": "https://github.com/evan-william/not-another-ui-plugin",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Not Another UI Skill",
+    "shortDescription": "Design product and game interfaces with visual references.",
+    "longDescription": "Search public web and game UI catalogs, choose the relevant playbook, and verify the interface you build.",
+    "developerName": "Evan William",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": ["Use the reference catalog to plan this interface."]
+  }
+}
