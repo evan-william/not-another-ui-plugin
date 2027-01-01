@@ -54,7 +54,7 @@ Start a new Codex session to load the skills. To update, run `codex plugin marke
 
 Copy the skill folders you want into your agent's skills directory and start a new session. For Codex, use `~/.agents/skills/` or put the folders under `.agents/skills/` in a single project. Copy the whole folder so any scripts and references come with it.
 
-Start with [orchestrator](skills/orchestrator/SKILL.md), [design-system](skills/design-system/SKILL.md), and [ui-reference-library](skills/ui-reference-library/SKILL.md). The [skill index](docs/skills.md) lists all 31 playbooks.
+Start with [orchestrator](skills/orchestrator/SKILL.md), [design-system](skills/design-system/SKILL.md), and [ui-reference-library](skills/ui-reference-library/SKILL.md). The [skill index](docs/skills.md) lists all 32 playbooks.
 
 ## Game UI
 
@@ -64,6 +64,15 @@ Use the dedicated playbooks for [art direction](skills/art-direction/SKILL.md), 
 
 ```sh
 python skills/game-ui/scripts/search.py inventory --theme voxel-sandbox
+```
+
+## Game navigation
+
+[Follow six agents through three equal-cost routes](skills/game-navigation/examples/README.md). Change the seed, close a gate mid-route or compare a direct approach with two reserved flanks. The [navigation guide](skills/game-navigation/SKILL.md) covers weighted fields, crowd movement, pursuit, racing and movement in three dimensions.
+
+```sh
+python skills/game-navigation/scripts/study.py tower-defense
+python skills/game-navigation/scripts/study.py racing
 ```
 
 ## Try it
@@ -76,7 +85,7 @@ The agent should be able to show the route, cite the references it used, and wal
 
 Try comparing [how three pricing pages keep labels aligned](skills/ui-reference-library/references/capture-studies.md) or [when a map needs connecting lines](skills/game-ui/references/composition.md). For working software, the [workflow guide](skills/ui-reference-library/references/software-workflows.md) covers queues, editors, permissions and recovery.
 
-The [reference catalog](skills/ui-reference-library/references/catalog.jsonl) covers 289 pages. The [game catalog](skills/game-ui/references/catalog.jsonl) includes 738 screens from 123 games. The [library guide](docs/reference-library.md) explains how to search the catalog and capture desktop screenshots, mobile screenshots, and silent scroll clips.
+The [reference catalog](skills/ui-reference-library/references/catalog.jsonl) covers 289 pages. The [game catalog](skills/game-ui/references/catalog.jsonl) includes 933 screens from 151 games. The [library guide](docs/reference-library.md) explains how to search the catalog and capture desktop screenshots, mobile screenshots, and silent scroll clips.
 
 ```sh
 python skills/ui-reference-library/scripts/search.py pricing --compare

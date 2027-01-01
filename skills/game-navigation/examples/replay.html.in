@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route studies</title>
+<style>
+body {background:#10191f;color:#ecf4ef;margin:0;font:16px system-ui}
+main {max-width:1100px;margin:auto}
+canvas {width:100%;display:block}
+nav {display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:12px 4%}
+button,select {font:inherit;background:#1c343f;color:inherit;border:1px solid #809ca6;padding:8px}
+input {accent-color:#71dfc9;flex:1}
+</style>
+<main>
+<canvas width="1100" height="620" aria-label="Animated route study with controls below"></canvas>
+<nav>
+<select aria-label="Study"></select>
+<button type="button">Play</button>
+<input type="range" min="0" max="1000" value="0" aria-label="Replay position">
+<output></output>
+</nav>
+</main>
+<script>
+// The generator replaces the placeholder with an immutable trace.
+const trace = ROUTE_DATA
+const canvas = document.querySelector('canvas'), c = canvas.getContext('2d')
+const select = document.querySelector('select'), slider = document.querySelector('input')
+const toggle = document.querySelector('button'), status = document.querySelector('output')
+const mint='#7be1c8', amber='#f7c36a', blue='#86bfff', ink='#10191f', light='#edf5f1', gray='#a6bbc1'
+const palette=[blue,mint,amber]
+const titles=['Three routes, one price','Hold the flanks','A gate closes','Brake before the bend','Last known position']
+titles.forEach((t,i)=>select.add(new Option(t,i)))
+function label(t,x,y,size=16,color=light,weight=500){
+  c.fillStyle=color
+  c.font=weight+' '+size+'px system-ui'
+  c.fillText(t,x,y)
+}
+function line(points,color,width=2){
+  c.beginPath()
+  points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))
+  c.strokeStyle=color
+  c.lineWidth=width
+  c.lineJoin=c.lineCap='round'
+  c.stroke()
+}
+function dot([x,y],r,color){
+  c.beginPath()
+  c.arc(x,y,r,0,Math.PI*2)
+  c.fillStyle=color
+  c.fill()
+}
+function note(rows){
+  rows.forEach((t,i)=>label(t,795,190+i*33,i===0?21:16,i===0?mint:light,i===0?650:450))
+  status.value=rows[0]
+}
+function point(path,t){
+  const i=Math.min(Math.floor(t),path.length-1),a=path[i],b=path[i+1]||a
+  return a.map((v,k)=>v+(b[k]-v)*(t-i))
+}
+const xy=([x,y])=>[65+x*42,126+y*42]
+function grid(s,p,index){
+  const end=Math.max(...s.agents.map(a=>a.delay+a.path.length-1))
+  const tick=p*end,closed=s.change && tick>=s.change.tick
+  const field=closed?s.change.field:s.field
+  for(let y=0;y<s.height;y++)for(let x=0;x<s.width;x++){
+    const pos=xy([x,y]),v=field[y][x]
+    if(v===null){dot(pos,1.5,'#354952');continue}
+    const costly=s.weights.some(([a,b])=>x===a&&y===b)
+    dot(pos,19,costly?'#65471f':'#203d48')
+  }
+  if(closed){
+    const [x,y]=xy(s.change.blocked[0])
+    for(const dir of [1,-1])line([[x-10,y-10*dir],[x+10,y+10*dir]],'#ff776e',5)
+  }
+  const markers=[]
+  for(const a of s.agents){
+    if(tick<a.delay)continue
+    const path=a.path.map(xy),elapsed=tick-a.delay,at=point(path,elapsed)
+    const color=palette[index===2?1:(a.via[1]-2)/3]
+    line([...path.slice(0,Math.floor(elapsed)+1),at],color,3)
+    markers.push([at,color])
+    if(index===1){
+      const [x,y]=xy(a.via)
+      c.strokeStyle=color;c.lineWidth=2;c.beginPath();c.arc(x,y,17,0,Math.PI*2);c.stroke()
+    }
+  }
+  if(index!==1)field.forEach((row,y)=>row.forEach((v,x)=>{
+    if(v===null)return
+    const [px,py]=xy([x,y])
+    dot([px,py],11,ink)
+    label(String(v),px-(v>9?8:4),py+5,14,light)
+  }))
+  for(const [at,color] of markers){dot(at,12,ink);dot(at,8,color)}
+  label('IN',92,380,13,gray)
+  label(index===1?'TARGET':'GOAL',671,380,13,gray)
+  label('TICK   '+Math.floor(tick)+' / '+end,795,122,15,amber)
+  if(index===0)note(['Equal effort','Top and bottom cost 20.','Middle takes 14 steps.','Six amber steps cost 2 each.','','Two agents per branch.','Seed '+trace.seed+' breaks ties.','','Numbers show remaining','effort to the goal.'])
+  if(index===1)note(['Three staging goals','One slot per agent.','Front costs 12.','Each flank costs 15.','','Allow 3 extra effort units.','Stop on the assigned ring.','','No attacks simulated.'])
+  if(index===2)note([closed?'Detour active':'Direct path','Gate closes at tick 5.','The old suffix is invalid.','','Reprice from the goal.','Backtrack to the split.','','14 steps before closure.','26 steps on the replay.'])
+}
+// A stadium with 180 metre straights and 45 metre turns.
+function race(p){
+  const L=180,R=45,B=Math.PI*R,lap=2*(L+B)
+  const a=5,brake=8,corner=Math.sqrt(a*R)
+  const dist=p*lap,local=dist%(L+B)
+  function position(s){
+    s %= lap
+    const d=s%(L+B),angle=(d-L)/R
+    let x=d<L?d:L+R*Math.sin(angle),y=d<L?0:R*(1-Math.cos(angle))
+    if(s>=L+B){x=L-x;y=2*R-y}
+    return [190+x*2.25,230+y*2.25]
+  }
+  const road=Array.from({length:401},(_,i)=>position(i*lap/400))
+  line(road,'#2b414b',48)
+  c.setLineDash([9,12]);line(road,gray,1);c.setLineDash([])
+  const speed=local>=L?corner:Math.min(35,Math.sqrt(corner**2+2*brake*(L-local)),Math.sqrt(corner**2+2*6*local))
+  const braking=local<L && speed*speed>=corner**2+2*brake*(L-local)-0.001
+  for(let i=0;i<400;i++){
+    const d=(i*lap/400)%(L+B)
+    line(road.slice(i,i+2),d>=L?blue:d>=(L-62.5)?amber:mint,5)
+  }
+  const at=position(dist)
+  dot(at,14,light);dot(at,9,ink)
+  label('DISTANCE   '+Math.floor(dist)+' m',795,122,15,amber)
+  note([speed.toFixed(1)+' m/s',local>=L?'Turn limit':braking?'Braking zone':'Acceleration zone','','Bend radius   45 m','Lateral limit   5 m/s^2','Braking   8 m/s^2','','Amber marks braking.','Blue marks the bend.','Scrub by distance, not time.'])
+  label('35 to 15 m/s requires 62.5 m of braking',155,535,19,light)
+}
+function memory(p){
+  const visitor=p<=0.32?[390+p*250,335-p*500]:[470+(p-0.32)*380,175]
+  const seen=p<=0.32
+  line([[450,300],[450,245]],'#40515c',18)
+  if(!seen)line([[450,245],[450,105]],amber,8)
+  line([[450,300],[450,540]],'#40515c',18)
+  const last=[470,175]
+  const search=point([[130,335],[340,335],[430,175],[364,240],[400,455]],p*4)
+  if(seen)line([search,visitor],mint,2)
+  else {dot(last,21,'#463d2a');dot(last,6,amber)}
+  dot(search,13,mint);dot(visitor,12,blue)
+  label('OBSERVER',search[0]-55,search[1]+35,12,mint)
+  label('PLAYER',visitor[0]-23,visitor[1]-23,12,blue)
+  note([seen?'Visible':p<0.55?'Investigate':'Search nearby','Green sees blue until','the shutter closes.','','Amber stores the final','sighting. Blue can move','without updating it.','','Illustrative state trace,','no sensor simulation.'])
+}
+function render(i,p){
+  c.fillStyle=ink;c.fillRect(0,0,1100,620)
+  label('NAVIGATION     /     0'+(i+1),48,39,14,mint,700)
+  label(titles[i],46,83,34,light,650)
+  if(i<3)grid(trace.scenarios[i],p,i)
+  else if(i===3)race(p)
+  else memory(p)
+  line([[48,585],[1052,585]],'#28414a',3)
+  line([[48,585],[48+1004*p,585]],mint,3)
+}
+let raf
+function pause(){cancelAnimationFrame(raf);toggle.textContent='Play'}
+function draw(){render(+select.value,+slider.value/1000)}
+function play(){
+  pause()
+  if(+slider.value>=1000)slider.value=0
+  const start=performance.now()-Number(slider.value)*10
+  toggle.textContent='Pause'
+  function frame(now){
+    slider.value=Math.min(1000,(now-start)/10)
+    draw()
+    if(+slider.value<1000)raf=requestAnimationFrame(frame)
+    else pause()
+  }
+  raf=requestAnimationFrame(frame)
+}
+select.onchange=()=>{pause();slider.value=0;draw()}
+slider.oninput=()=>{pause();draw()}
+toggle.onclick=()=>toggle.textContent==='Play'?play():pause()
+draw()
+</script>
+</html>

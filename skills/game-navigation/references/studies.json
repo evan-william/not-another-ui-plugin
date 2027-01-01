@@ -1,0 +1,17 @@
+{
+  "tower-defense": ["tower-defense", "nav-flow", "bloons-td-6-co-op-quadrants", "bloons-td-6-advanced-maps"],
+  "swarm": ["tower-defense", "nav-swarm", "world-war-z-hud", "warhammer-vermintide-2-gameplay"],
+  "rts": ["squad-flank", "nav-hierarchy", "starcraft-ii-legacy-of-the-void-enemy", "company-of-heroes-2-attack"],
+  "flank": ["squad-flank", "nav-slots", "bad-north-select-your-squads", "mutant-year-zero-road-to-eden-gameplay"],
+  "moba": ["squad-flank", "nav-swarm", "league-of-legends-tutorial", "dota-2-buy-items"],
+  "rpg": ["squad-flank", "nav-astar", "world-of-warcraft-map-and-quest-log", "horizon-zero-dawn-map"],
+  "horror": ["memory", "nav-alien", "last-year-current-objective", "deus-ex-mankind-divided-map-level"],
+  "stealth": ["memory", "nav-alien", "dishonored-2-assassinations-and-takedowns", "deus-ex-mankind-divided-map-level"],
+  "trajectory": ["race", "nav-trajectory", "need-for-speed-heat-race-start", "need-for-speed-no-limits-map"],
+  "racing": ["race", "nav-driving", "need-for-speed-heat-map", "need-for-speed-no-limits-in-game"],
+  "platformer": ["closure", "nav-implementation", "speedrunners-running", "mega-man-11-in-game"],
+  "flight": ["closure", "nav-astar", "starfield-ship-hud-2", "abzu-water-current"],
+  "management": ["closure", "nav-hierarchy", "planet-zoo-staff-menu", "graveyard-keeper-map"],
+  "transport": ["closure", "nav-train", "anno-1800-trade-routes", "world-of-warcraft-flight-map"],
+  "replan": ["closure", "nav-flow", "fez-world-map", "bad-north-map"]
+}

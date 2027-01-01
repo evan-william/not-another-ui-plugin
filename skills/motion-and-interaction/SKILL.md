@@ -26,3 +26,7 @@ Open the matching still first. Sample the clip at rest, during a change and afte
 Give input immediate feedback separately from server confirmation. Keep the underlying state correct with a duration of zero. Never depend exclusively on an animation-end event for cleanup. Under reduced motion remove travel, zoom, parallax and looping decoration. Retain causal order and visible completion.
 
 Record a slow run and a rapid reversal. Check the first frame for a jump, the midpoint for obstructed actions and the last frame for stale overlays or focus behind the surface. Profile the actual target device before adding blur or full-screen compositing.
+
+## Required reference check
+
+Before making visual or interaction choices, use the [reference library](../ui-reference-library/SKILL.md) or [game screens](../game-ui/SKILL.md). In Plus, open two relevant local stills and inspect the matching clip or sampled frames for changes over time. For pathfinding, pursuit, formations or driving, run the [navigation study](../game-navigation/SKILL.md) with `--require-media` in Plus. A file listing never substitutes for viewing the evidence. If a file is unavailable, use the linked source or a reproducible local replay and disclose the missing comparison. Report the observation, decision and verification.

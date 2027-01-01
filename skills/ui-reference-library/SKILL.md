@@ -31,3 +31,7 @@ Use the product's own typography, controls and assets. Before introducing panels
 Exercise the real route at wide and narrow widths, then at the width where content first collides. Try a failure and recovery. Include a short note with the source URL, observation date, what changed because of it, and what you verified. Keep private paths and cached media out of public deliverables.
 
 For a broader comparison, run `python scripts/search.py pricing --compare --limit 4` here. This returns one result per brand. Drop `--compare` to follow neighboring screens from the same source. Search by a full ID to reopen a cited example.
+
+## Required reference check
+
+Before making visual or interaction choices, use the [reference library](../ui-reference-library/SKILL.md) or [game screens](../game-ui/SKILL.md). In Plus, open two relevant local stills and inspect the matching clip or sampled frames for changes over time. For pathfinding, pursuit, formations or driving, run the [navigation study](../game-navigation/SKILL.md) with `--require-media` in Plus. A file listing never substitutes for viewing the evidence. If a file is unavailable, use the linked source or a reproducible local replay and disclose the missing comparison. Report the observation, decision and verification.

@@ -45,3 +45,7 @@ Check overlays against bright, dark, and busy content. Reserve strong accents fo
 - Record which boundaries remain and what information each one carries. If the visual overhaul leaves the old hierarchy intact, revise the layout before tuning color.
 
 Use [containers and hierarchy](references/containers-and-hierarchy.md) to decide which boundaries to keep.
+
+## Required reference check
+
+Before making visual or interaction choices, use the [reference library](../ui-reference-library/SKILL.md) or [game screens](../game-ui/SKILL.md). In Plus, open two relevant local stills and inspect the matching clip or sampled frames for changes over time. For pathfinding, pursuit, formations or driving, run the [navigation study](../game-navigation/SKILL.md) with `--require-media` in Plus. A file listing never substitutes for viewing the evidence. If a file is unavailable, use the linked source or a reproducible local replay and disclose the missing comparison. Report the observation, decision and verification.

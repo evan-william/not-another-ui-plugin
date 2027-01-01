@@ -1,0 +1,52 @@
+{
+  "nav-alien": {
+    "url": "https://www.gamedeveloper.com/design/the-perfect-organism-the-ai-of-alien-isolation",
+    "captured": "2027-01-01",
+    "title": "The Perfect Organism: The AI of Alien: Isolation"
+  },
+  "nav-astar": {
+    "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+    "captured": "2027-01-01",
+    "title": "Introduction to the A* Algorithm"
+  },
+  "nav-driving": {
+    "url": "https://ai.sony/archive/How-to-Train-Your-Race-Car",
+    "captured": "2027-01-01",
+    "title": "How to Train Your Race Car - Sony AI"
+  },
+  "nav-flow": {
+    "url": "https://www.redblobgames.com/pathfinding/tower-defense/",
+    "captured": "2027-01-01",
+    "title": "Flow Field Pathfinding for Tower Defense"
+  },
+  "nav-hierarchy": {
+    "url": "https://factorio.com/blog/post/fff-317",
+    "captured": "2027-01-01",
+    "title": "Friday Facts #317 - New pathfinding algorithm | Factorio"
+  },
+  "nav-implementation": {
+    "url": "https://www.redblobgames.com/pathfinding/a-star/implementation.html",
+    "captured": "2027-01-01",
+    "title": "Implementation of A*"
+  },
+  "nav-slots": {
+    "url": "https://forums.fatsharkgames.com/t/darktide-101-enemy-design-and-prototyping-dev-blog/98452",
+    "captured": "2027-01-01",
+    "title": "Darktide 101: Enemy Design and Prototyping - Dev Blog - Warhammer 40,000: Darktide / Announcements - Fatshark Forums"
+  },
+  "nav-swarm": {
+    "url": "https://www.riotgames.com/en/news/the-tech-behind-swarm",
+    "captured": "2027-01-01",
+    "title": "The Tech Behind Swarm – Riot Games Tech Blog | Riot Games"
+  },
+  "nav-train": {
+    "url": "https://www.factorio.com/blog/post/fff-331",
+    "captured": "2027-01-01",
+    "title": "Friday Facts #331 - 0.18.0 release & Train pathfinder changes | Factorio"
+  },
+  "nav-trajectory": {
+    "url": "https://github.com/TUMFTM/global_racetrajectory_optimization",
+    "captured": "2027-01-01",
+    "title": "GitHub - TUMFTM/global_racetrajectory_optimization: This repository contains multiple approaches for generating global r"
+  }
+}

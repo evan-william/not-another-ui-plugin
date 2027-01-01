@@ -5,6 +5,7 @@ Start with the closest playbook. Open the others as the work calls for them.
 | Skill | Use it to |
 | --- | --- |
 | [ui-reference-library](../skills/ui-reference-library/SKILL.md) | Find examples for a concrete design question. |
+| [game-navigation](../skills/game-navigation/SKILL.md) | Plan routes, assign lanes, coordinate crowds and investigate pursuit failures. |
 | [game-ui](../skills/game-ui/SKILL.md) | Design game HUDs, menus, maps, inventories, and companion apps across input methods. |
 | [art-direction](../skills/art-direction/SKILL.md) | Shape an interface's visual hierarchy and simplify repetitive containers. |
 | [combat-validation](../skills/combat-validation/SKILL.md) | Reproduce invalid game attacks, targeting, and collision. |

@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-assert len(skills) == 31, f"Expected 31 skills, found {len(skills)}"
+assert len(skills) == 32, f"Expected 32 skills, found {len(skills)}"
 for path in skills:
     text = path.read_text(encoding="utf-8")
     assert text.startswith(f"---\nname: {path.parent.name}\ndescription: "), path
@@ -44,6 +44,14 @@ for skill, guide_name, entries in (
     guide = ROOT / "skills" / skill / "references" / guide_name
     for token in re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+){2,})`", guide.read_text(encoding="utf-8")):
         assert token in ids, (guide, token)
+navigation = ROOT / "skills/game-navigation/references"
+studies = json.loads((navigation / "studies.json").read_text(encoding="utf-8"))
+sources = json.loads((navigation / "sources.json").read_text(encoding="utf-8"))
+screens = {row["id"] for row in game_rows}
+for topic, (lesson, article, first, second) in studies.items():
+    assert first != second and {first, second} <= screens, topic
+    assert sources[article]["url"].startswith("https://"), topic
+    assert lesson in {"tower-defense", "squad-flank", "closure", "race", "memory"}, topic
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for asset in re.findall(r'\b(?:src|srcset)="(assets/icons/[^"]+)"', readme):
     assert (ROOT / asset).is_file(), asset

@@ -18,6 +18,8 @@ def cache_roots(kind):
         return
     if CONFIG.is_file():
         config = json.loads(CONFIG.read_text(encoding="utf-8"))
+        if kind == "game" and config.get("navigation"):
+            yield Path(config["navigation"]).expanduser() / "game"
         if config.get("supplement"):
             yield Path(config["supplement"]).expanduser() / kind
         configured = config.get(kind)

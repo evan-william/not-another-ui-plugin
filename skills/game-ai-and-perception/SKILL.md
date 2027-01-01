@@ -45,3 +45,7 @@ python -m unittest discover -s examples -v
 ```
 
 Use the trace to compare eligible actions and the chosen pair. Test the roles across several maps, routes, or game states before tuning weights around any single encounter.
+
+## Required reference check
+
+Before making visual or interaction choices, use the [reference library](../ui-reference-library/SKILL.md) or [game screens](../game-ui/SKILL.md). In Plus, open two relevant local stills and inspect the matching clip or sampled frames for changes over time. For pathfinding, pursuit, formations or driving, run the [navigation study](../game-navigation/SKILL.md) with `--require-media` in Plus. A file listing never substitutes for viewing the evidence. If a file is unavailable, use the linked source or a reproducible local replay and disclose the missing comparison. Report the observation, decision and verification.
