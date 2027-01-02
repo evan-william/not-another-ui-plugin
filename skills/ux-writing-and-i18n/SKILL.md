@@ -1,6 +1,6 @@
 ---
 name: ux-writing-and-i18n
-description: "Write interface labels, instructions, error recovery, and localized strings."
+description: "Write and localize interface copy when labels, empty states, confirmations or errors need to guide the next action."
 ---
 
 # Ux Writing And I18n

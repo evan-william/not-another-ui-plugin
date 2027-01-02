@@ -1,6 +1,6 @@
 ---
 name: theme-commerce
-description: "Design storefront, category discovery, product detail, cart, and checkout flows."
+description: "Design shopping flows when customers browse a catalog, compare variants, update a cart or complete checkout."
 ---
 
 # Theme Commerce

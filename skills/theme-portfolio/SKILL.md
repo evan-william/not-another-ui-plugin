@@ -1,6 +1,6 @@
 ---
 name: theme-portfolio
-description: "Design a project-led portfolio for an engineer, designer, or independent maker."
+description: "Design a portfolio when an engineer, designer or independent maker needs to present projects, contributions and evidence of impact."
 ---
 
 # Theme Portfolio

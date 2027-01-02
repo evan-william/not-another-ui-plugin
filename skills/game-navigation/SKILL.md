@@ -1,6 +1,6 @@
 ---
 name: game-navigation
-description: "Plan, implement and debug NPC pathfinding, weighted tiles, A*, flow fields, tower defense lanes, flank assignments, pursuit, racing lines, crowds and dynamic obstacles across game genres."
+description: "Plan and debug pathfinding when NPCs choose routes, split lanes, flank, chase, drive or avoid obstacles. Covers A*, weighted grids and flow fields."
 ---
 
 # Game navigation

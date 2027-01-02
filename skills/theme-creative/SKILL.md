@@ -1,6 +1,6 @@
 ---
 name: theme-creative
-description: "Design expressive editorial or studio sites with strong type, art direction, and composition."
+description: "Compose editorial pages and studio sites when typography, artwork or a sequence of images carries the story."
 ---
 
 # Theme Creative

@@ -58,6 +58,18 @@
     "stripe-com-pricing": "Long rows group related costs under a shared heading. Use the narrow view to check if a fee still has an obvious unit.",
     "developer-android-com-design-ui-mobile": "The desktop headline sits beside a collage of screens. At phone width the heading moves above the artwork. Verify the main action remains available when a consent notice appears.",
     "www-dropbox-com-transfer": "The file target shares the central plane with a short explanation. A single bounded destination can clarify where to drop something without framing every surrounding label.",
-    "www-notion-com-pricing": "The initial comparison switches to a much denser table as the page continues. Test the same column order and labels across the transition."
+    "www-notion-com-pricing": "The initial comparison switches to a much denser table as the page continues. Test the same column order and labels across the transition.",
+    "workspace-google-com-products-admin": "The desktop administration illustration sits beside the introduction. On the phone, text occupies most of the first view. Check whether a critical decision still makes sense without the preview.",
+    "workspace-google-com-products-chat": "The participant list occupies only part of the desktop introduction. On mobile the invitation precedes the preview. Keep conversation status out of a decorative image.",
+    "cloud-google-com-contact": "Two help routes sit above a list of questions. Put the choice of support channel before long explanations when someone needs immediate assistance.",
+    "support-spotify-com-us": "The search field and topic list share one narrow axis on a dark background. Row icons keep their positions as the page narrows.",
+    "ads-spotify-com-en-us-get-started": "The centered opening uses two actions before introducing campaign objectives. Check whether those actions remain distinguishable on mobile.",
+    "docs-github-com-en-get-started": "The article rail and introductory graphic give way to a full-width primary action on mobile. Preserve the next step before secondary reading.",
+    "github-com-features-code-review": "Two work previews share the desktop width. The narrow capture gives one preview most of the available space. The URL resolves to the platform overview.",
+    "learn-microsoft-com-en-us-power-bi": "A yellow title band precedes icon links and a scenario directory. The phone reduces the number of choices per row.",
+    "apple-com-privacy-features": "A short paragraph follows a large heading with generous side space. The heading wraps deeply on mobile. Check the first useful link on a short phone.",
+    "docs-stripe-com-billing": "The wide reading view keeps navigation on the left. Mobile uses that space for the article. Test deep links when the rail collapses.",
+    "www-atlassian-com-software-jira-features": "The first product illustration moves below the text on mobile. A list of issues can illustrate status and ownership without providing an interactive workspace.",
+    "slack-com-features": "A pale blue introduction precedes a white collaboration section. The color shift separates topics without outlining every paragraph."
   }
 }

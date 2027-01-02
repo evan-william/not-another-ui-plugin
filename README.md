@@ -52,7 +52,9 @@ Start a new Codex session to load the skills. To update, run `codex plugin marke
 
 ### Manual skill install
 
-Copy the skill folders you want into your agent's skills directory and start a new session. For Codex, use `~/.agents/skills/` or put the folders under `.agents/skills/` in a single project. Copy the whole folder so any scripts and references come with it.
+This edition includes source links, measurements and guides. Open the source pages for visual checks. Screenshots and videos are separate from the source package.
+
+Codex has a native plugin manifest. For other agents that support skill folders, copy the contents of `skills/` together into the agent’s skill directory. Preserve sibling folders so relative links and scripts resolve. The icons above do not imply native installers for each agent.
 
 Start with [orchestrator](skills/orchestrator/SKILL.md), [design-system](skills/design-system/SKILL.md), and [ui-reference-library](skills/ui-reference-library/SKILL.md). The [skill index](docs/skills.md) lists all 32 playbooks.
 

@@ -35,3 +35,7 @@ For a broader comparison, run `python scripts/search.py pricing --compare --limi
 ## Required reference check
 
 Before making visual or interaction choices, use the [reference library](../ui-reference-library/SKILL.md) or [game screens](../game-ui/SKILL.md). In Plus, open two relevant local stills and inspect the matching clip or sampled frames for changes over time. For pathfinding, pursuit, formations or driving, run the [navigation study](../game-navigation/SKILL.md) with `--require-media` in Plus. A file listing never substitutes for viewing the evidence. If a file is unavailable, use the linked source or a reproducible local replay and disclose the missing comparison. Report the observation, decision and verification.
+
+## Inspect a workflow or measurement
+
+Run `python scripts/search.py inbox --compare` for a workflow and related captures. The [task index](references/tasks.json) also covers dashboard, onboarding, settings, error and empty states. Related examples explain one transferable decision. Verify the missing state in the actual app. Use `--metrics` on search for the responsive type and spacing summary or on `python scripts/media.py web github-com-pricing --metrics` for the raw observations. Check the measured element in the image. The first detected button can belong to consent or navigation.

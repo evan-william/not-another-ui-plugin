@@ -1,6 +1,6 @@
 ---
 name: theme-dashboard
-description: "Design software dashboards for monitoring, investigating, and acting on data."
+description: "Design dashboards when people monitor metrics, investigate anomalies or act on a live operational queue."
 ---
 
 # Theme Dashboard

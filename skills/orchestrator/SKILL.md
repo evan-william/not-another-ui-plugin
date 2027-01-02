@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: "Route a request to the smallest set of UI, implementation, and verification skills."
+description: "Choose the relevant playbooks when a UI brief spans design, implementation and verification or the starting point is unclear."
 ---
 
 # Orchestrator

@@ -1,6 +1,6 @@
 ---
 name: architecture-and-planning
-description: "Plan a multi-component change with bounded dependencies and observable acceptance criteria."
+description: "Plan dependencies and acceptance criteria when a change spans screens, services or a migration with several release steps."
 ---
 
 # Architecture And Planning

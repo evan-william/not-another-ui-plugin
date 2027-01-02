@@ -1,0 +1,74 @@
+{
+  "rocket-league-shot-on-goal-2": [
+    "hud",
+    "The clock sits between scores. Boost stays low on the right, clear of the approach."
+  ],
+  "starfield-ship-hud-2": [
+    "hud",
+    "The open aiming circle leaves the center clear. Inspect instrument contrast against the cockpit."
+  ],
+  "stardew-valley-inventory": [
+    "inventory",
+    "Vacant slots expose capacity. The tooltip explains one item without expanding every slot."
+  ],
+  "cyberpunk-2077-inventory": [
+    "inventory",
+    "Gear groups flank the character. Silhouettes identify what fits an empty position."
+  ],
+  "animal-crossing-new-horizons-map": [
+    "map",
+    "Resident portraits connect identity to a named location on the island."
+  ],
+  "frostpunk-construction": [
+    "placement",
+    "The tutorial pairs legal and illegal placement. Check the live cursor separately."
+  ],
+  "slay-the-spire-not-enough-energy": [
+    "error",
+    "The refusal sits near the character. Hand and energy stay visible for the next choice."
+  ],
+  "hades-boons-of-aphrodite": [
+    "comparison",
+    "Shared baselines align the choices while a portrait anchors the encounter."
+  ],
+  "bad-north-map": [
+    "map",
+    "Small island labels sit on pale water. Keep connections that explain possible moves."
+  ],
+  "fez-world-map": [
+    "map",
+    "One enlarged cube marks the selection within a network of thin connections."
+  ],
+  "anno-1800-trade-routes": [
+    "routing",
+    "A list of stops shares the screen with the route map. Preserve the stop order while editing."
+  ],
+  "planet-coaster-edit-terrain": [
+    "placement",
+    "The circular brush previews the affected area directly on the terrain."
+  ],
+  "pikuniku-controls": [
+    "settings",
+    "Leader lines attach labels to buttons. Check that a remap updates both the diagram and live prompts."
+  ],
+  "gris-hold-x": [
+    "prompt",
+    "Nested rings align with the structure. Test the subtle mark against brighter scenery."
+  ],
+  "a-short-hike-inventory": [
+    "inventory",
+    "One strip and a selection arrow keep the item count and description in view."
+  ],
+  "deep-rock-galactic-gunner-inventory": [
+    "inventory",
+    "Equipment flanks the character. Preserve comparisons when several slots change."
+  ],
+  "need-for-speed-heat-map": [
+    "map",
+    "A garage preview shares space with the road network. Check the preview near forks."
+  ],
+  "need-for-speed-no-limits-map": [
+    "map",
+    "Large destinations prioritize event selection over reading individual intersections."
+  ]
+}

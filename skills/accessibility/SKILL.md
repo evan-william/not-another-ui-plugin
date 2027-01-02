@@ -1,6 +1,6 @@
 ---
 name: accessibility
-description: "Evaluate an interaction for keyboard, assistive technology, responsive layout, and contrast."
+description: "Check keyboard access, assistive technology, reflow and contrast when controls, dialogs, focus order or announcements change."
 ---
 
 # Accessibility
@@ -20,3 +20,9 @@ Removing a panel can improve scanning and still break navigation. In the accessi
 - **Sensory cues.** Disable audio, reduce motion and remove color separately. Preserve direction, severity, identity and a way to act. Give timed interactions a pause or extension where the core task allows.
 
 Test the actual assistive technology available. If only the accessibility tree was inspected, name that limitation. A visual diff cannot verify announcement order.
+
+## Measure contrast in the rendered state
+
+For [WCAG 2.2 AA text contrast](https://www.w3.org/TR/WCAG22/#contrast-minimum), check at least 4.5:1 for ordinary text and 3:1 for large text (18 pt regular or 14 pt bold, roughly 24 or 18.67 CSS px). Do not round a failing value up. For [non-text contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast), required visual cues for identifying active controls, their states and meaningful graphics generally need 3:1 against adjacent colors. Check the criteria for exceptions.
+
+Sample the composited background behind the text, including the busiest frame of any moving artwork. Test field hints, inline errors, focus and selection separately. A passing text pair cannot rescue a selected row distinguished only by hue. Record the role, foreground, background, ratio and state in the project notes.

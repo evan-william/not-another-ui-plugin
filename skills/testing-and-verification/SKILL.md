@@ -1,6 +1,6 @@
 ---
 name: testing-and-verification
-description: "Verify a behavior change with the smallest set of checks that catches realistic failures."
+description: "Choose and run acceptance checks when a behavior change needs regression coverage, failure testing or proof on the target surface."
 ---
 
 # Testing And Verification

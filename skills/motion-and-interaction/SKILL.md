@@ -1,6 +1,6 @@
 ---
 name: motion-and-interaction
-description: "Use motion for feedback and continuity in an interface while honoring reduced-motion preferences."
+description: "Design feedback and transitions when a gesture, overlay or state change needs continuity, interruption handling or reduced motion."
 ---
 
 # Motion And Interaction

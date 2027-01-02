@@ -1,0 +1,50 @@
+{
+  "dashboard": {
+    "aliases": ["analytics", "monitoring", "dasbor"],
+    "guide": "Analytics and monitoring",
+    "examples": {
+      "www-atlassian-com-software-jira-features": "The tour places a work list beside its explanation. Use the list for alignment cues. It does not show live metric refresh.",
+      "learn-microsoft-com-en-us-power-bi": "The documentation groups entry points by scenario. Useful for dashboard navigation, not a chart specimen."
+    }
+  },
+  "settings": {
+    "aliases": ["preferences", "permissions", "pengaturan"],
+    "guide": "Settings, access and enterprise administration",
+    "examples": {
+      "workspace-google-com-products-admin": "A small administration preview groups related controls. Inspect the desktop crop before deriving group structure.",
+      "www-notion-com-integrations": "Study how integrations are named and scanned. Test connection and revocation states separately."
+    }
+  },
+  "onboarding": {
+    "aliases": ["getting started", "first run", "setup"],
+    "guide": "Forms, onboarding and checkout",
+    "examples": {
+      "docs-github-com-en-get-started": "A short introduction and next action precede recommended reading. The mobile view removes the navigation rail.",
+      "ads-spotify-com-en-us-get-started": "Entry actions come before the first objective. Compare them with a single recommended path."
+    }
+  },
+  "inbox": {
+    "aliases": ["triage", "queue", "kotak masuk"],
+    "guide": "Inbox, tasks and issue queues",
+    "examples": {
+      "workspace-google-com-products-chat": "A conversation preview shows participant grouping. It cannot establish unread state or keyboard behavior.",
+      "www-atlassian-com-software-jira-features": "Study the issue list for row structure and status placement. Verify selection after archiving on the real inbox."
+    }
+  },
+  "error": {
+    "aliases": ["failure", "validation", "recovery", "gagal"],
+    "guide": "Forms, onboarding and checkout",
+    "examples": {
+      "cloud-google-com-contact": "Help paths separate immediate contact from other questions. Use as an escalation example after retry fails.",
+      "support-spotify-com-us": "Search and topic rows give a recovery path. No inline validation failure is visible here."
+    }
+  },
+  "empty": {
+    "aliases": ["empty state", "no results", "zero state", "kosong"],
+    "guide": "Inbox, tasks and issue queues",
+    "examples": {
+      "www-dropbox-com-transfer": "An empty drop target gives the first action a clear home. Compare what remains on a phone without drag input.",
+      "www-notion-com-help": "Popular topics offer a starting point before a query. Test zero results with a real failed query."
+    }
+  }
+}

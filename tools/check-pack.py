@@ -44,6 +44,15 @@ for skill, guide_name, entries in (
     guide = ROOT / "skills" / skill / "references" / guide_name
     for token in re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+){2,})`", guide.read_text(encoding="utf-8")):
         assert token in ids, (guide, token)
+web_refs = catalog.parent
+tasks = json.loads((web_refs / "tasks.json").read_text(encoding="utf-8"))
+guide = (web_refs / "software-workflows.md").read_text(encoding="utf-8")
+for name, task in tasks.items():
+    assert "## " + task["guide"] in guide, name
+    assert task["examples"] and set(task["examples"]) <= {row["id"] for row in rows}, name
+notes = json.loads((game_catalog.parent / "screen-notes.json").read_text(encoding="utf-8"))
+assert notes.keys() <= {row["id"] for row in game_rows}
+assert all(role and note for role, note in notes.values())
 navigation = ROOT / "skills/game-navigation/references"
 studies = json.loads((navigation / "studies.json").read_text(encoding="utf-8"))
 sources = json.loads((navigation / "sources.json").read_text(encoding="utf-8"))

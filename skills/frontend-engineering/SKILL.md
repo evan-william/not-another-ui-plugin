@@ -1,6 +1,6 @@
 ---
 name: frontend-engineering
-description: "Implement renderable frontend features with reliable interaction state and integration boundaries."
+description: "Implement frontend behavior when connecting a rendered route to forms, navigation, asynchronous data or shared state."
 ---
 
 # Frontend Engineering

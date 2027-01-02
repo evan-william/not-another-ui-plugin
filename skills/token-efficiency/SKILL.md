@@ -1,6 +1,6 @@
 ---
 name: token-efficiency
-description: "Keep agent context grounded and compact during a long coding, research, or design task."
+description: "Reduce context overhead when a long coding, research or design task accumulates repeated files, tool output or handoff notes."
 ---
 
 # Token Efficiency

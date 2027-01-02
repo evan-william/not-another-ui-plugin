@@ -1,6 +1,6 @@
 ---
 name: theme-webapp
-description: "Design the workspace, settings, or repeated workflows of a web application."
+description: "Design the working surface of an app when people return to an inbox, switch records, edit content or configure settings."
 ---
 
 # Theme Webapp

@@ -64,7 +64,10 @@ def main():
     parser.add_argument("kind", choices=("web", "game"))
     parser.add_argument("id", help="Reference ID returned by search")
     parser.add_argument("--cache", type=Path, help="Override the cache for this lookup")
+    parser.add_argument("--metrics", action="store_true", help="Include the full web capture measurements")
     args = parser.parse_args()
+    if args.metrics and args.kind != "web":
+        parser.error("Browser measurements are only available for web references.")
     if not re.fullmatch(r"[a-z0-9-]+", args.id):
         parser.error("Reference IDs contain lowercase letters, numbers, and hyphens")
     row = find_case(args.kind, args.id)
@@ -75,6 +78,8 @@ def main():
             if label not in files and path.is_file():
                 files[label] = str(path.resolve())
     result = {"id": row["id"], "sourceUrl": row["url"], "captured": row["observedAt"], "files": files}
+    if args.metrics:
+        result["metrics"] = row["metrics"]
     if not files:
         result["status"] = "Local media unavailable. Open the source URL."
     print(json.dumps(result, ensure_ascii=False, indent=2))

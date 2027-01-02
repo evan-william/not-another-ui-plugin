@@ -1,6 +1,6 @@
 ---
 name: ai-llm-features
-description: "Build or review LLM product features with structured outputs, evaluation, and predictable failure handling."
+description: "Design and test generated suggestions, streaming and tool actions when a product relies on model output or human approval."
 ---
 
 # Ai Llm Features

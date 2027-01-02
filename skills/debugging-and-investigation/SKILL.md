@@ -1,6 +1,6 @@
 ---
 name: debugging-and-investigation
-description: "Investigate a defect with a reproducible case and evidence that distinguishes competing causes."
+description: "Reproduce and isolate a defect when a screen, request or simulation behaves unexpectedly and the cause is uncertain."
 ---
 
 # Debugging And Investigation

@@ -1,6 +1,6 @@
 ---
 name: theme-product-landing
-description: "Design a product launch or hardware showcase that explains one product clearly."
+description: "Design a launch page or product showcase when visitors need to understand a single product, see it in use and choose a next step."
 ---
 
 # Theme Product Landing

@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: "Turn an interface or visual brief into a consistent system of tokens, icons, controls, and component states."
+description: "Define tokens, icons and control states when components drift across screens or a new interface needs reusable visual rules."
 ---
 
 # Design System
@@ -24,3 +24,20 @@ Compare two instances that look alike. A filter and a navigation tab can share t
 | Shape | Input, passive badge, selected tool | Every label appears clickable |
 
 For icon design, control labels, and overlapping states, use [icons and controls](references/icons-and-controls.md). For longer flows and localization, use [UX writing](../ux-writing-and-i18n/SKILL.md).
+
+## Calibrate a screen without established tokens
+
+Use these CSS pixel pairs as a first specimen. Keep the existing product scale when available. Convert text sizes to relative units and check the actual font at 200% zoom.
+
+| Role | Size / line height | Starting weight |
+| --- | --- | --- |
+| Metadata | 13 / 18 | 400 |
+| Dense control | 14 / 20 | 500 |
+| Reading text | 16 / 24 | 400 |
+| Section title | 20 / 28 | 600 |
+| Page title | 32 / 40 | 600 |
+| Editorial display | 48 / 52 | 600 |
+
+Try 4 px between a label and hint, 8 between a glyph and text, 16 between fields, 24 between groups and 40 between sections. Use fewer levels for a compact tool. Start with a 16 px mobile gutter and increase it when neighboring columns need separation. A 40 px display line height may clip accented letters at large sizes. Test Vietnamese diacritics, two-line labels, narrow panes and fallback fonts.
+
+Inspect `python ../ui-reference-library/scripts/search.py pricing --metrics --compare --limit 2`. A captured hero size serves a different purpose from a form heading. Compare the measured role with the screenshot before adopting a value. Check [contrast and zoom](../accessibility/SKILL.md) after applying the tokens.

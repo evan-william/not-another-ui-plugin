@@ -1,6 +1,6 @@
 ---
 name: performance
-description: "Measure and improve frontend or backend latency, throughput, memory, and perceived responsiveness."
+description: "Measure bottlenecks when a page loads slowly, input lags, frames drop, memory grows or a service stalls under load."
 ---
 
 # Performance

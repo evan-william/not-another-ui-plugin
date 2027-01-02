@@ -1,6 +1,6 @@
 ---
 name: theme-professional
-description: "Design a credible business, consultancy, institutional, or B2B marketing site."
+description: "Design a business or institutional site when visitors need to assess services, evaluate credentials or make an inquiry."
 ---
 
 # Theme Professional

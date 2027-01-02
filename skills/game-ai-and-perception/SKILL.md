@@ -1,6 +1,6 @@
 ---
 name: game-ai-and-perception
-description: "Design readable game agents for opponents, allies, crowds, and simulations through perception, memory, goals, and action selection."
+description: "Design or debug NPC decisions when opponents, allies or crowds perceive hidden targets, forget cues or choose implausible actions."
 ---
 
 # Game AI and perception

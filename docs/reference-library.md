@@ -51,3 +51,14 @@ Apple's iPad selector keeps model choices at the same level. Google Workspace al
 Amazon News gives its lead story a broad column and stacks a denser list beside it. Netflix's first screen uses a single centered statement. Spotify for Artists pairs its lead story with explicit routes to different artist tasks. Choose the weight of the lead based on the number of decisions a visitor needs to make before scrolling.
 
 [Amazon News](https://www.aboutamazon.com/) · [About Netflix](https://about.netflix.com/en) · [Spotify for Artists](https://artists.spotify.com/en/home)
+
+## Find examples by job
+
+```sh
+python skills/ui-reference-library/scripts/search.py empty state --compare
+python skills/ui-reference-library/scripts/search.py dashboard --metrics
+python skills/ui-reference-library/scripts/media.py web github-com-pricing --metrics
+python skills/game-ui/scripts/search.py inventory --reviewed --compare
+```
+
+Direct matches come first. A result marked **Related example** proposes something to inspect and explains its limits. Brand filters still apply. The [workflow guide](../skills/ui-reference-library/references/software-workflows.md) covers behavior that a first-party marketing page cannot demonstrate. A missing measurement means the capture did not identify an element in that role.
